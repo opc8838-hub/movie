@@ -18,7 +18,8 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
- ('hand-catch', W+r'\hand-phone\video\catch_full_v3.mp4'),
+ ('hand-catch', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_083953_624.mp4'),  # 11-22 有声版（原 catch_full_v3 无声）
+ ('prism-road', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_084002_630.mp4'),
  ('back-to-work', W+r'\back-to-work-video\out\v4\back-to-work-v4.mp4'),
  ('zerog', W+r'\sanxingdui-zerog\out\sanxingdui-zerog-1920x1080.mp4'),
  ('self-love', W+r'\成片\SelfLove-秋日复刻-JandyZhang.mp4'),
@@ -35,7 +36,7 @@ J = [
  ('jomoo-5', r'E:\九牧动画demo\新的一段\存档\第五段_专利墙.mp4'),
  ('jomoo-6', r'E:\九牧动画demo\新的第一段\新的第一段.mp4'),
  ('jomoo-7', r'E:\九牧动画demo\第五段\存档\连播_新的第三段+三大系统+四大空间.mp4'),
- ('hely-film', r'E:\动物\hely整片_v5_iMac27.mp4'),
+ ('hely-film', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_083946_900.mp4'),  # 11-22 有声版（原 hely整片_v5_iMac27 无声）
  ('hely-thermal', r'E:\360MoveData\Users\Administrator\Desktop\hely-thermal-1080x1350.mp4'),
  ('lianying', r'D:\B2W成片\微信视频2026-11-07_210453_561.mp4'),
  ('lianying-trailer', r'E:\连盈_预告片素材\预告片_v4.mp4'),
