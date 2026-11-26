@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('yourpresent-eyewear', r'E:\claude工作区\movie-yp\src\yourpresent-eyewear.mp4'),
  ('hand-catch', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_083953_624.mp4'),  # 11-22 有声版（原 catch_full_v3 无声）
  ('prism-road', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_084002_630.mp4'),
  ('back-to-work', W+r'\back-to-work-video\out\v4\back-to-work-v4.mp4'),
