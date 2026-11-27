@@ -45,7 +45,7 @@ J = [
  ('jd-film', r'E:\jd\jd_成片_v5b.mp4'),
  ('keynote-talk', r'E:\宣讲\宣讲_成片.mp4'),
  ('hely-stroll', r'D:\B2W成片\微信视频2026-11-07_212934_463.mp4'),
- ('hely-glass', r'E:\applemusic\成片\hely_玻璃显标_v12.mp4'),
+ ('hely-glass', r'E:\applemusic\成片\微信视频2026-11-27_215303_108.mp4'),  # 11-27 新配乐版（原 v12 代码合成音乐）
  ('jd-lasvegas', r'E:\jd最新\成片\jd_拉斯维加斯_v1.mp4'),
  ('quiet-hours', r'E:\东京女装快闪\QuietHours_v1.mp4'),
  ('dg-guomao', r'E:\东莞国贸动画\东莞国贸_v1.mp4'),
