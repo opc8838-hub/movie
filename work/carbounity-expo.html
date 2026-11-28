@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>东莞 AI 碳基社区展会主片 · B2W Studio</title>
+<meta name="description" content="给碳基社区展会做的大屏循环片（网页版 4 分 12 秒，去掉了片尾联系方式）。苹果发布会式黑底，按五大业务一章一章讲，同一屏里多个视频同时播放。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="东莞 AI 碳基社区展会主片 · B2W Studio">
+<meta property="og:description" content="给碳基社区展会做的大屏循环片（网页版 4 分 12 秒，去掉了片尾联系方式）。苹果发布会式黑底，按五大业务一章一章讲，同一屏里多个视频同时播放。">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/carbounity-expo.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a></nav>
+</header>
+<main id="main">
+<section class="screen"><video controls playsinline preload="metadata" poster="../media/carbounity-expo.jpg" src="../media/carbounity-expo.mp4" width="1920" height="1080" style="--ar:1920/1080;--arn:1.7778"></video></section>
+<section class="info">
+  <div><h1>东莞 AI 碳基社区展会主片</h1><p class="en">Carbounity Expo Film</p><dl class="facts"><dt>类型</dt><dd>代码动效</dd><dt>性质</dt><dd>合作项目</dd><dt>时间</dt><dd>2026-11-28</dd><dt>版本</dt><dd>定稿</dd><dt>规格</dt><dd>4:11 · 1920×1080</dd></dl></div>
+  <div class="body">
+    <p class="summary">给碳基社区展会做的大屏循环片（网页版 4 分 12 秒，去掉了片尾联系方式）。苹果发布会式黑底，按五大业务一章一章讲，同一屏里多个视频同时播放。</p>
+    <section><h2>怎么做的</h2><ul><li>每进一个新业务，先回到五项业务目录：讲过的变暗，当前这项亮起、放大成章节标题。讲案例时左上角一直挂着“第几项业务”的小标签。</li><li>客户片只取最好看的 16 秒，旁边两个小窗同步放同一支片的其他镜头；作品墙、竖屏作品、小程序界面、产品演示和活动照片都在画面里一直动。</li><li>背景音乐用 Suno 生成并续写到 5 分钟，客户片原声出现时音乐自动压低。整片用代码逐帧渲染，每一版都跑自动检查：时长、响度、禁用词、片源有没有截到片尾 logo。</li></ul></section>
+    <section><h2>学到了什么</h2><p>第一版平铺直叙，画面不动、素材展示太少，被退回。改成一直在动但不跳、每一屏都有真素材、每章开头先告诉观众讲到哪，才像发布会。</p></section>
+    <section class="note"><h2>注明</h2><p>为东莞 AI 碳基社区制作。片中客户片、照片和活动物料归各自所有方，这里仅作展示；背景音乐由 Suno 生成。</p></section>
+    
+  </div>
+</section>
+
+<nav class="pager" aria-label="上一个和下一个作品"><a href="pixel-fish.html"><small>← 上一个</small>像素鱼群</a><a href="yourpresent-eyewear.html"><small>下一个 →</small>Your present 眼镜联名快切</a></nav>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+
+</body>
+</html>

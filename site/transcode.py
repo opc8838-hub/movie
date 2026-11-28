@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('carbounity-expo', r'E:\claude工作区\expo-film\v2\work\out\full3.mp4'),
  ('yourpresent-eyewear', r'E:\claude工作区\movie-yp\src\yourpresent-eyewear.mp4'),
  ('hand-catch', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_083953_624.mp4'),  # 11-22 有声版（原 catch_full_v3 无声）
  ('prism-road', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_084002_630.mp4'),
@@ -69,7 +70,8 @@ J = [
  ('pixel-fish', r'D:\B2W成片\微信视频2026-11-07_212600_887.mp4'),
 ]
 LONG = {'keynote-talk': ('scale=1280:-2:flags=lanczos', '27', '1500k'),
-        'lianying': (None, '25', '2200k'), 'tanji': (None, '25', '3000k')}
+        'lianying': (None, '25', '2200k'), 'tanji': (None, '25', '3000k'),
+        'carbounity-expo': (None, '25', '1300k')}
 ACTIVE = {w['slug'] for w in WORKS if not w.get('draft')}
 LIMIT = 50_000_000
 os.makedirs(OUT, exist_ok=True)
