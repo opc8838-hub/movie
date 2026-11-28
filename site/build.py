@@ -87,9 +87,10 @@ new IntersectionObserver(function(es,o){{es.forEach(function(e){{if(e.isIntersec
 </script>'''
 
 
-def card(w):
+def card(w, i):
     d = fmt_dur(w['dur']) or w['ver']
     return f'''<a class="card" href="work/{w['slug']}.html" data-line="{E(w['line'])}" data-prev="media/{w['slug']}.prev.mp4">
+  <span class="lb" data-num="{i:02d}" aria-hidden="true"></span>
   <span class="media" style="aspect-ratio:{w['w']}/{w['h']}"><img src="media/{w['slug']}.jpg" alt="{E(w['title'])}封面" loading="lazy" width="{w['w']}" height="{w['h']}"></span>
   <h3>{E(w['title'])}</h3>
   <p class="meta"><span>{E(w['line'])}</span><span>{d}</span><span>{w['date']}</span><span class="tag">{E(w['tag'])}</span></p>
@@ -116,18 +117,22 @@ def home():
     n = len(WORKS)
     filt = '<button type="button" aria-pressed="true" data-f="">全部</button>' + ''.join(
         f'<button type="button" aria-pressed="false" data-f="{E(l)}">{E(l)}</button>' for l in LINES)
-    cards = '\n'.join(card(w) for w in WORKS)
+    cards = '\n'.join(card(w, i + 1) for i, w in enumerate(WORKS))
     chap = [(t, {'手册首页': '一分钟读完'}.get(t, ''), f'handbook/{h}.html') for _, h, t in CHAPTERS]
     subs = {'01 工作流': '从开工到归档，人只在三处拍板', '02 审美原则': '什么算好，交片前问自己什么', '03 镜头怎么选': '实拍、代码还是 AI',
             '04 模板': '开工单、审核、修改单，直接复制', '05 技术规范': '颜色、量参考片、踩点、去 AI 味', '06 交片与复盘': '自查清单和复盘模板',
             '07 用自己的 IP 复刻一支参考片': '人物参考包、关键帧、代码组装和逐镜报价'}
     chap = [(t, subs.get(t, s), u) for t, s, u in chap]
-    body = f'''<section class="hero" id="hero" aria-label="Back 2 Work Studio">
-  <video id="heroV" muted playsinline autoplay preload="auto" src="assets/logo-write-dark.mp4" aria-hidden="true"></video>
-  <img class="still" src="assets/logo-white.png" alt="Back 2 Work Studio" width="1244" height="280">
-  <div class="foot"><span><b>设计 · 视频 · 动效</b><br>人定故事和审美，模型把它做出来。</span><a href="#works">看作品 ↓</a></div>
+    now = ''.join(
+        f'<li><a href="work/{w["slug"]}.html"><b>{i + 1:02d}</b><span>{E(w["title"])}</span><i>{fmt_dur(w["dur"]) or E(w["ver"])}</i></a></li>'
+        for i, w in enumerate(WORKS[:4]))
+    body = f'''<section class="theater" id="hero" aria-label="Back 2 Work Studio">
+  <h1 class="sr">B2W Studio · Back 2 Work</h1>
+  <span class="lb on" data-mark aria-hidden="true"></span>
+  <div class="intro"><p class="hl">{n} 部作品，正在上映</p><p>设计 · 视频 · 动效。人定故事和审美，模型把它做出来。</p></div>
+  <div class="now"><p class="hd">NOW SHOWING · 正在上映</p><ul>{now}</ul><a class="all" href="#works">看全部作品 ↓</a></div>
 </section>
-<section class="sec" id="works">
+<section class="sec dark" id="works">
   <div class="works-head"><h2 class="big">作品<sup>{n}</sup></h2><div class="filter" role="group" aria-label="按类型筛选">{filt}</div></div>
   <div class="grid" id="grid">
 {cards}
@@ -148,16 +153,14 @@ def home():
 </section>'''
     js = '''<script>
 (function(){
-var hero=document.getElementById('hero'),v=document.getElementById('heroV');
-if(matchMedia('(prefers-reduced-motion: reduce)').matches){hero.classList.add('static');v.pause();}
-else{var p=v.play();if(p)p.catch(function(){hero.classList.add('static');});}
 var bs=document.querySelectorAll('.filter button'),cs=document.querySelectorAll('.card');
 bs.forEach(function(b){b.addEventListener('click',function(){bs.forEach(function(x){x.setAttribute('aria-pressed',x===b);});var f=b.dataset.f;cs.forEach(function(c){c.hidden=!!f&&c.dataset.line!==f;});});});
 if(matchMedia('(hover: hover)').matches&&!matchMedia('(prefers-reduced-motion: reduce)').matches){
 cs.forEach(function(c){var pv;c.addEventListener('mouseenter',function(){if(!pv){pv=document.createElement('video');pv.muted=true;pv.loop=true;pv.playsInline=true;pv.preload='auto';pv.src=c.dataset.prev;pv.setAttribute('aria-hidden','true');pv.addEventListener('playing',function(){c.classList.add('playing');});c.querySelector('.media').appendChild(pv);}var r=pv.play();if(r)r.catch(function(){});});
 c.addEventListener('mouseleave',function(){if(pv){pv.pause();c.classList.remove('playing');}});});}
 })();
-</script>'''
+</script>
+<script src="assets/theater.js"></script>'''
     write('index.html', page('', f'B2W Studio（Back 2 Work）：设计、视频、动效。{n} 项作品和全部公开的工作方法。', '', body, scripts=js))
 
 
@@ -169,6 +172,7 @@ def work_pages():
                 os.remove(stale)
     for i, w in enumerate(WORKS):
         pre = '../'
+        marquee = f'<div class="marquee-top"><span class="lb on" data-num="{i + 1:02d}" aria-hidden="true"></span></div>'
         if w.get('parts'):
             figs = ''.join(
                 f'<figure><video controls playsinline preload="none" poster="{pre}media/{p[0]}.jpg" src="{pre}media/{p[0]}.mp4" width="{p[2]}" height="{p[3]}"></video><figcaption>{E(p[1])} · {fmt_dur(p[4])}</figcaption></figure>'
@@ -194,7 +198,8 @@ def work_pages():
         prv = WORKS[i - 1]
         nxt = WORKS[(i + 1) % len(WORKS)]
         info_first = bool(w.get('parts'))
-        body = f'''{"" if info_first else top}
+        body = f'''{marquee}
+{"" if info_first else top}
 <section class="info{" first" if info_first else ""}">
   <div><h1>{E(w['title'])}</h1><p class="en">{E(w['en'])}</p><dl class="facts">{fx}</dl></div>
   <div class="body">
@@ -207,7 +212,7 @@ def work_pages():
 </section>
 {top if info_first else ""}
 <nav class="pager" aria-label="上一个和下一个作品"><a href="{prv['slug']}.html"><small>← 上一个</small>{E(prv['title'])}</a><a href="{nxt['slug']}.html"><small>下一个 →</small>{E(nxt['title'])}</a></nav>'''
-        write(f'work/{w["slug"]}.html', page(w['title'], w['summary'], pre, body, active='作品', og=f'media/{w["slug"]}.jpg'))
+        write(f'work/{w["slug"]}.html', page(w['title'], w['summary'], pre, body, active='作品', og=f'media/{w["slug"]}.jpg', scripts=f'<script src="{pre}assets/theater.js"></script>'))
 
 
 def slugify(value, sep):
@@ -264,6 +269,7 @@ def jd_page():
 
 
 shutil.copy(os.path.join(HERE, 'style.css'), os.path.join(ROOT, 'assets', 'style.css'))
+shutil.copy(os.path.join(HERE, 'theater.js'), os.path.join(ROOT, 'assets', 'theater.js'))
 home()
 work_pages()
 handbook()
