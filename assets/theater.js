@@ -1,7 +1,7 @@
 /* 影院灯箱：照片级灯箱 + 开灯动效 + 右上角开关灯和亮度。
    每个灯箱三层照片，逐像素对齐：
-     底：lb-dark.jpg   不通电（白灯灭、钨丝灯灭）
-     中：lb-off.jpg    白灯亮（透明度 = 白灯亮度）
+     底：lb-dark.webp  不通电（白灯灭、钨丝灯灭），背景透明
+     中：lb-off.webp   白灯亮（透明度 = 白灯亮度），背景透明
      顶：lb-bulbs.jpg  钨丝灯的光（滤色叠加，每颗单独控制，透明度 = 钨丝灯亮度）
    外面一层 lb-bloom.png 是白光往外溢的光晕，跟着白灯走，另带缓慢呼吸。
    用法：<span class="lb" data-mark></span>（中间放 B2W）或 <span class="lb" data-num="01"></span>（中间放编号）；
@@ -21,8 +21,8 @@
   var all = [];
   function build(lb) {
     if (lb.dataset.ready) return; lb.dataset.ready = 1;
-    lb.style.backgroundImage = 'url(' + base + 'lb-dark.jpg)';
-    var lit = document.createElement('i'); lit.className = 'lit'; lit.style.backgroundImage = 'url(' + base + 'lb-off.jpg)'; lb.appendChild(lit);
+    lb.style.backgroundImage = 'url(' + base + 'lb-dark.webp)';
+    var lit = document.createElement('i'); lit.className = 'lit'; lit.style.backgroundImage = 'url(' + base + 'lb-off.webp)'; lb.appendChild(lit);
     var bulbs = BX.map(function (x) {
       var b = document.createElement('i'); b.className = 'bulb';
       var c = x / 1536 * 100;
@@ -82,25 +82,24 @@
       var s = .66 + i * .1; return t < s ? .05 : .05 + .95 * easeIO(Math.min(1, (t - s) / 1.1));
     });
   }
-  // 鼠标指向作品：白灯轻闪一下亮起，钨丝灯依次亮
+  // 鼠标指向作品：不闪，像呼吸一样慢慢亮起；白灯和钨丝灯一起亮（钨丝灯稍慢一点点）
   function hoverOn(L) {
     if (!S.on) return;
     var w0 = L.w, b0 = L.b.slice();
     if (reduce) { L.w = 1; L.b = L.b.map(function () { return 1; }); paint(L); return; }
-    var W = [[0, w0], [.05, .75], [.11, .2], [.75, 1]];
-    run(L, 1.3, function (t) { return curve(W, t, ease); }, function (t, i) {
-      var s = .1 + i * .08; return t < s ? b0[i] * (1 - t / s) : easeIO(Math.min(1, (t - s) / .5));
+    run(L, 1.4, function (t) { return w0 + (1 - w0) * easeIO(Math.min(1, t / 1.2)); }, function (t, i) {
+      return b0[i] + (1 - b0[i]) * easeIO(Math.min(1, Math.max(0, t - .12) / 1.2));
     });
   }
   function fadeOff(L, dur) {
-    var w0 = L.w, b0 = L.b.slice(); dur = reduce ? 0.001 : (dur || .45);
+    var w0 = L.w, b0 = L.b.slice(); dur = reduce ? 0.001 : (dur || .8);
     run(L, dur, function (t) { return w0 * (1 - easeIO(t / dur)); }, function (t, i) { return b0[i] * (1 - easeIO(t / dur)); });
   }
 
   document.querySelectorAll('.lb').forEach(build);
   var autos = all.filter(function (L) { return L.auto; });
   // 打开页面：等灯箱照片载完再开灯，避免闪的时候图还没出来
-  var imgs = ['lb-dark.jpg', 'lb-off.jpg', 'lb-bulbs.jpg'].map(function (f) { var i = new Image(); i.src = base + f; return i.decode ? i.decode().catch(function () {}) : null; });
+  var imgs = ['lb-dark.webp', 'lb-off.webp', 'lb-bulbs.jpg'].map(function (f) { var i = new Image(); i.src = base + f; return i.decode ? i.decode().catch(function () {}) : null; });
   Promise.all(imgs).then(function () { if (S.on) autos.forEach(function (L, k) { setTimeout(function () { powerOn(L); }, 250 + k * 120); }); });
 
   // ---------- 作品卡片 ----------

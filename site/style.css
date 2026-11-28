@@ -165,16 +165,14 @@ p { margin: 0; }
    素材在 assets/theater/，由 assets/theater.js 组装。灯箱和不锈钢是照片，不要用 CSS 重画。 */
 .sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
 .lbw { position: relative; display: block; }
-.lb { position: relative; display: block; width: 100%; aspect-ratio: 1536 / 630; background: url(theater/lb-on.jpg) 0 0 / 100% 100%; container-type: inline-size;
-  -webkit-mask: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%); mask: linear-gradient(180deg, transparent 0, #000 10%, #000 88%, transparent 100%); }
+.lb { position: relative; display: block; width: 100%; aspect-ratio: 1536 / 630; background: url(theater/lb-off.webp) 0 0 / 100% 100%; container-type: inline-size; }
 .lb .lit { position: absolute; inset: 0; background-size: 100% 100%; opacity: 0; z-index: 1; }
 .lb .bulb { position: absolute; width: 7.6%; height: 34%; top: 66%; transform: translateX(-50%); background-size: calc(100% / .076) calc(100% / .34);
   opacity: 0; z-index: 2; mix-blend-mode: screen; -webkit-mask: radial-gradient(closest-side, #000 45%, transparent 100%); mask: radial-gradient(closest-side, #000 45%, transparent 100%); }
 .lb .mark { position: absolute; left: 50.1%; top: 43.2%; transform: translate(-50%, -50%); height: 36%; aspect-ratio: 1409 / 1496;
   background: url(theater/b2w-mark.png) center / contain no-repeat; opacity: .95; z-index: 3; }
 .lb .num { position: absolute; left: 50.1%; top: 43.2%; transform: translate(-50%, -50%); z-index: 3; font-style: normal; font-weight: 900; font-stretch: 125%;
-  line-height: 1; letter-spacing: -.02em; font-size: 11.5cqw; background: linear-gradient(180deg, #707070, #262626 60%, #3a3a3a);
-  -webkit-background-clip: text; background-clip: text; color: transparent; }
+  line-height: 1; letter-spacing: -.02em; font-size: 11.5cqw; color: #1e1e1e; }
 .lbw > .bloom { position: absolute; left: 0; right: 0; top: -41.27%; height: 182.54%; mix-blend-mode: screen; pointer-events: none; z-index: 2; opacity: 0; }
 .lbw > .bloom .hum { position: absolute; inset: 0; background: url(theater/lb-bloom.png) 0 0 / 100% 100%; animation: hum 5.5s ease-in-out infinite; }
 @keyframes hum { 0%, 100% { opacity: .78; } 50% { opacity: 1; } }
@@ -205,7 +203,7 @@ p { margin: 0; }
 .card .lbw + .media { position: relative; z-index: 1; }
 
 /* 作品页：视频上方一条灯箱 */
-.marquee-top { background: linear-gradient(180deg, #0f0e0d, #0b0a09 70%, #000); padding: 4px 0 0; overflow: hidden; }
+.marquee-top { background: var(--theater); padding: 4px 0 0; overflow: hidden; }
 .marquee-top .lbw { max-width: min(640px, 88vw); margin: 0 auto; }
 .marquee-top + .screen, .marquee-top + .info { border-top: 0; }
 .grid.js { column-count: auto; display: flex; align-items: flex-start; gap: clamp(14px, 2vw, 28px); }
