@@ -11,6 +11,8 @@
   var BX = [126, 387, 653, 896, 1148, 1412];   // 6 颗灯泡在 1536 宽原图里的横坐标
   var BW = 7.6;                                  // 每颗灯泡那块的宽度（%）
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var IDLE = { w: .3, b: 0 };  // 作品卡片不指向时的亮度：白灯 30%、钨丝灯灭（负责人 11-29 定）
+  var q = /[?&]idle=([\d.]+),([\d.]+)/.exec(location.search); if (q) IDLE = { w: +q[1], b: +q[2] };
 
   // ---------- 全局设置：开关灯、白灯亮度、钨丝灯亮度（只存在本机浏览器里） ----------
   var S = { on: true, W: 1, B: 1 };
@@ -91,9 +93,10 @@
       return b0[i] + (1 - b0[i]) * easeIO(Math.min(1, Math.max(0, t - .12) / 1.2));
     });
   }
-  function fadeOff(L, dur) {
+  function fadeOff(L, dur, toZero) {
     var w0 = L.w, b0 = L.b.slice(); dur = reduce ? 0.001 : (dur || .8);
-    run(L, dur, function (t) { return w0 * (1 - easeIO(t / dur)); }, function (t, i) { return b0[i] * (1 - easeIO(t / dur)); });
+    var tw = (L.card && !toZero && S.on) ? IDLE.w : 0, tb = (L.card && !toZero && S.on) ? IDLE.b : 0;
+    run(L, dur, function (t) { return w0 + (tw - w0) * easeIO(t / dur); }, function (t, i) { return b0[i] + (tb - b0[i]) * easeIO(t / dur); });
   }
 
   document.querySelectorAll('.lb').forEach(build);
@@ -108,6 +111,7 @@
   document.querySelectorAll('.card').forEach(function (c) {
     var lb = c.querySelector('.lb'); if (!lb) return;
     var L = all.filter(function (x) { return x.lb === lb; })[0]; if (!L) return; L.card = c; cardL.push(L);
+    if (S.on) { L.w = IDLE.w; L.b = L.b.map(function () { return IDLE.b; }); paint(L); }
     if (hover) {
       c.addEventListener('mouseenter', function () { hoverOn(L); });
       c.addEventListener('mouseleave', function () { fadeOff(L); });
@@ -144,8 +148,8 @@
       S.on = !S.on; save(); setPower();
       if (S.on) {
         autos.forEach(function (L, k) { setTimeout(function () { powerOn(L); }, k * 120); });
-        cardL.forEach(function (L) { if (L.inView || (L.card && L.card.matches(':hover'))) hoverOn(L); });
-      } else all.forEach(function (L) { fadeOff(L, .6); });
+        cardL.forEach(function (L) { if (L.inView || (L.card && L.card.matches(':hover'))) hoverOn(L); else fadeOff(L, 1.2); });
+      } else all.forEach(function (L) { fadeOff(L, .6, true); });
     });
     dm.addEventListener('click', function () { var o = panel.hidden; panel.hidden = !o; dm.setAttribute('aria-expanded', o); });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) { panel.hidden = true; dm.setAttribute('aria-expanded', false); } });
