@@ -222,3 +222,7 @@ p { margin: 0; }
 .lc-panel input { width: 100%; accent-color: var(--white); }
 .lc-panel output { text-align: right; color: var(--mute-on-black); font-variant-numeric: tabular-nums; }
 .bar nav { align-items: center; }
+
+/* 卡片光晕会伸出卡片外，作品墙横向裁掉，避免手机上出现横向滚动 */
+#works { overflow-x: clip; }
+.card .media { transition: none; }

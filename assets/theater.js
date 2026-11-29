@@ -12,7 +12,6 @@
   var BW = 7.6;                                  // 每颗灯泡那块的宽度（%）
   var reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   var IDLE = { w: .3, b: 0 };  // 作品卡片不指向时的亮度：白灯 30%、钨丝灯灭（负责人 11-29 定）
-  var q = /[?&]idle=([\d.]+),([\d.]+)/.exec(location.search); if (q) IDLE = { w: +q[1], b: +q[2] };
 
   // ---------- 全局设置：开关灯、白灯亮度、钨丝灯亮度（只存在本机浏览器里） ----------
   var S = { on: true, W: 1, B: 1 };
@@ -47,6 +46,8 @@
     L.lit.style.opacity = L.w * S.W;
     L.bloom.style.opacity = L.w * S.W;
     L.bulbs.forEach(function (b, i) { b.style.opacity = L.b[i] * S.B; });
+    // 作品封面跟着灯箱：灯全亮时是原图，待机（白灯 30%）时约 55% 亮度，关灯时更暗
+    if (L.media) { var k = L.w >= .999 ? 1 : L.w <= .3 ? .25 + L.w : .55 + .45 * (L.w - .3) / .7; L.media.style.filter = k >= .999 ? '' : 'brightness(' + k.toFixed(3) + ')'; }
   }
 
   // ---------- 动画 ----------
@@ -103,15 +104,19 @@
   var autos = all.filter(function (L) { return L.auto; });
   // 打开页面：等灯箱照片载完再开灯，避免闪的时候图还没出来
   var imgs = ['lb-dark.webp', 'lb-off.webp', 'lb-bulbs.jpg'].map(function (f) { var i = new Image(); i.src = base + f; return i.decode ? i.decode().catch(function () {}) : null; });
-  Promise.all(imgs).then(function () { if (S.on) autos.forEach(function (L, k) { setTimeout(function () { powerOn(L); }, 250 + k * 120); }); });
+  var timers = [], touched = false;
+  function clearTimers() { timers.forEach(clearTimeout); timers = []; }
+  function lightAutos(delay) { autos.forEach(function (L, k) { timers.push(setTimeout(function () { powerOn(L); }, delay + k * 120)); }); }
+  Promise.all(imgs).then(function () { if (S.on && !touched) lightAutos(250); });
 
   // ---------- 作品卡片 ----------
   var hover = matchMedia('(hover: hover)').matches;
   var cardL = [];
   document.querySelectorAll('.card').forEach(function (c) {
     var lb = c.querySelector('.lb'); if (!lb) return;
-    var L = all.filter(function (x) { return x.lb === lb; })[0]; if (!L) return; L.card = c; cardL.push(L);
-    if (S.on) { L.w = IDLE.w; L.b = L.b.map(function () { return IDLE.b; }); paint(L); }
+    var L = all.filter(function (x) { return x.lb === lb; })[0]; if (!L) return; L.card = c; L.media = c.querySelector('.media'); cardL.push(L);
+    if (S.on) { L.w = IDLE.w; L.b = L.b.map(function () { return IDLE.b; }); }
+    paint(L);
     if (hover) {
       c.addEventListener('mouseenter', function () { hoverOn(L); });
       c.addEventListener('mouseleave', function () { fadeOff(L); });
@@ -121,10 +126,15 @@
   });
   // 手机没有鼠标：卡片滚到屏幕中间时亮起，离开时熄灭
   if (!hover && 'IntersectionObserver' in window) {
-    var io = new IntersectionObserver(function (es) {
-      es.forEach(function (e) { var L = cardL.filter(function (x) { return x.card === e.target; })[0]; if (!L) return; L.inView = e.isIntersecting; e.isIntersecting ? hoverOn(L) : fadeOff(L); });
-    }, { rootMargin: '-35% 0px -35% 0px' });
-    cardL.forEach(function (L) { io.observe(L.card); });
+    var io, mkIO = function () {
+      if (io) io.disconnect();
+      var m = -Math.round(innerHeight * .35) + 'px';
+      io = new IntersectionObserver(function (es) {
+        es.forEach(function (e) { var L = cardL.filter(function (x) { return x.card === e.target; })[0]; if (!L) return; L.inView = e.isIntersecting; e.isIntersecting ? hoverOn(L) : fadeOff(L); });
+      }, { rootMargin: m + ' 0px ' + m + ' 0px' });
+      cardL.forEach(function (L) { io.observe(L.card); });
+    };
+    mkIO(); var rt; addEventListener('resize', function () { clearTimeout(rt); rt = setTimeout(mkIO, 200); });
   }
 
   // ---------- 右上角：开关灯 + 亮度 ----------
@@ -144,13 +154,14 @@
     var pw = box.querySelector('.lc-power'), dm = box.querySelector('.lc-dim'), panel = box.querySelector('.lc-panel');
     var setPower = function () { pw.setAttribute('aria-pressed', S.on); box.classList.toggle('off', !S.on); };
     setPower();
-    pw.addEventListener('click', function () {
-      S.on = !S.on; save(); setPower();
-      if (S.on) {
-        autos.forEach(function (L, k) { setTimeout(function () { powerOn(L); }, k * 120); });
-        cardL.forEach(function (L) { if (L.inView || (L.card && L.card.matches(':hover'))) hoverOn(L); else fadeOff(L, 1.2); });
-      } else all.forEach(function (L) { fadeOff(L, .6, true); });
-    });
+    var turnOn = function (animate) {
+      touched = true; clearTimers(); S.on = true; save(); setPower();
+      if (animate) lightAutos(0);
+      else autos.forEach(function (L) { cancelAnimationFrame(L.anim); L.w = 1; L.b = L.b.map(function () { return 1; }); paint(L); });
+      cardL.forEach(function (L) { if (L.inView || L.card.matches(':hover')) hoverOn(L); else fadeOff(L, 1.2); });
+    };
+    var turnOff = function () { touched = true; clearTimers(); S.on = false; save(); setPower(); all.forEach(function (L) { fadeOff(L, .6, true); }); };
+    pw.addEventListener('click', function () { S.on ? turnOff() : turnOn(true); });
     dm.addEventListener('click', function () { var o = panel.hidden; panel.hidden = !o; dm.setAttribute('aria-expanded', o); });
     document.addEventListener('click', function (e) { if (!box.contains(e.target)) { panel.hidden = true; dm.setAttribute('aria-expanded', false); } });
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { panel.hidden = true; dm.setAttribute('aria-expanded', false); } });
@@ -160,7 +171,7 @@
       r.addEventListener('input', function () {
         S[k] = r.value / 100; out.textContent = r.value + '%';
         // 关着灯时拖亮度：顺手把灯打开
-        if (!S.on && r.value > 0) { S.on = true; setPower(); autos.forEach(function (L) { cancelAnimationFrame(L.anim); L.w = 1; L.b = L.b.map(function () { return 1; }); }); }
+        if (!S.on && r.value > 0) turnOn(false);
         save(); all.forEach(paint);
       });
     });
