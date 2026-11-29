@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('idearing', r'E:\claude工作区\idearing-catch\final\IdeaRing_最终成片.mp4'),
  ('carbounity-expo', r'E:\claude工作区\expo-film\v2\work\out\full3.mp4'),
  ('yourpresent-eyewear', r'E:\claude工作区\movie-yp\src\yourpresent-eyewear.mp4'),
  ('hand-catch', r'E:\360MoveData\Users\Administrator\Desktop\新增\微信视频2026-11-22_083953_624.mp4'),  # 11-22 有声版（原 catch_full_v3 无声）

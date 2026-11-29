@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>IdeaRing 落指 · B2W Studio</title>
+<meta name="description" content="给智能戒指 IdeaRing 做的预售短片。黑底材质特写开场，戒指落下、正好套进竖起的食指，镜头再拉远成品牌海报。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="IdeaRing 落指 · B2W Studio">
+<meta property="og:description" content="给智能戒指 IdeaRing 做的预售短片。黑底材质特写开场，戒指落下、正好套进竖起的食指，镜头再拉远成品牌海报。">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/idearing.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a></nav>
+</header>
+<main id="main">
+<div class="marquee-top"><span class="lb on" data-num="01" aria-hidden="true"></span></div>
+<section class="screen"><video controls playsinline preload="metadata" poster="../media/idearing.jpg" src="../media/idearing.mp4" width="1080" height="1080" style="--ar:1080/1080;--arn:1.0000"></video></section>
+<section class="info">
+  <div><h1>IdeaRing 落指</h1><p class="en">IdeaRing Ring Catch</p><dl class="facts"><dt>类型</dt><dd>AI 短片</dd><dt>性质</dt><dd>客户项目</dd><dt>时间</dt><dd>2026-11-29</dd><dt>版本</dt><dd>定稿</dd><dt>规格</dt><dd>0:13 · 1080×1080</dd></dl></div>
+  <div class="body">
+    <p class="summary">给智能戒指 IdeaRing 做的预售短片。黑底材质特写开场，戒指落下、正好套进竖起的食指，镜头再拉远成品牌海报。</p>
+    <section><h2>怎么做的</h2><ul><li>甲方只给了一张海报和一段 592 像素宽的录屏。Codex 先照着重建高清产品图：镜面外圈、白色面板、U 形细缝、V 形凹口、内圈传感器窗，之后每张图都带同一段产品描述，锁住设计。</li><li>关键帧只定起点和终点，每张里手的姿势都不同。给海螺 MiniMax-H3-Max 的提示词只写物理：重力加速、磕到指尖一侧、晃着摩擦下滑、手指受力下沉，具体动作让它自己演。</li><li>代码负责节奏和收尾：下落按重力重排时间，碰到指尖的时刻和《接住》一样在 1.33 秒；接住后加卸力回弹和呼吸般的微动；结尾从一帧外扩成大图，绕固定点拉远，海报文字跟着镜头逐行浮现。</li></ul></section>
+    <section><h2>学到了什么</h2><p>第一版把同一张手的照片整体平移，提示词又写死“手保持同一姿势”，手像静止的，被退回。第二版把戒指压扁了，产品对不上。两处在静帧阶段就能量出来。</p></section>
+    <section class="note"><h2>注明</h2><p>客户项目，为 IdeaRing 智能戒指制作。节奏参考我们的复刻练习《接住》。手、戒指和画面由 Codex 和海螺生成，没有实拍；结尾海报的排版照甲方海报复刻。最终剪辑和配乐由负责人完成，片尾是 B2W 手写 logo。</p></section>
+    
+  </div>
+</section>
+
+<nav class="pager" aria-label="上一个和下一个作品"><a href="pixel-fish.html"><small>← 上一个</small>像素鱼群</a><a href="carbounity-expo.html"><small>下一个 →</small>东莞 AI 碳基社区展会主片</a></nav>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+<script src="../assets/theater.js"></script>
+</body>
+</html>
