@@ -43,7 +43,7 @@ def page(title, desc, pre, body, active='', og=None, scripts=''):
     img = og or 'assets/og.jpg'
     nav = ''.join(
         f'<a href="{pre}{h}"{" aria-current=\"page\"" if active == k else ""}>{k}</a>'
-        for k, h in [('作品', 'index.html#works'), ('手册', 'handbook/index.html'), ('方法', 'index.html#methods')])
+        for k, h in [('作品', 'index.html#works'), ('手册', 'handbook/index.html'), ('方法', 'index.html#methods'), ('专辑展示', 'albums/')])
     return f'''<!doctype html>
 <html lang="zh-CN">
 <head>
@@ -56,7 +56,7 @@ def page(title, desc, pre, body, active='', og=None, scripts=''):
 <meta property="og:description" content="{E(desc)}">
 <meta property="og:image" content="{BASE}{img}">
 <link rel="icon" href="{pre}assets/favicon.png">
-<link rel="stylesheet" href="{pre}assets/style.css">
+<link rel="stylesheet" href="{pre}assets/style.css?v=20261205-albums">
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
