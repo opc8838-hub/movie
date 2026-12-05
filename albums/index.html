@@ -9,7 +9,7 @@
 .album-credit{color:#5c5c5c;font-size:13px;margin:0 0 24px}
 </style></head>
 <body><div class="wrap"><header><div class="brand"><img src="originals/mark.png" alt="B2W">BACK 2 WORK STUDIO</div><a href="../">工作室官网 ↗</a></header>
-<main><section class="intro"><div><h1><i>Film</i> <br>Editions.</h1><h2>工作室影像唱片集</h2><div class="view-actions"><a class="indexlink open-3d" href="shelf-preview.mp4">播放完整展示 →</a><a class="indexlink" href="collection.html?tour=1">40 套三维轮播</a><a class="indexlink" href="collection.html?browse=1">手动逛唱片架</a><a class="indexlink" href="#archive">浏览全部 40 套 ↓</a></div></div><figure class="hero"><video controls playsinline preload="metadata" poster="shelf-preview.jpg" src="shelf-preview.mp4" aria-label="工作室唱片完整展示"></video><figcaption>Film Editions　/　19.13 秒 · 60 fps · 本轮主片《流光公路》</figcaption></figure></section>
+<main><section class="intro"><div><h1><i>Film</i> <br>Editions.</h1><h2>工作室影像唱片集</h2><div class="view-actions"><a class="indexlink open-3d" href="shelf-preview-quick.mp4" id="play-film">播放完整展示 →</a><a class="indexlink" href="collection.html?tour=1">40 套三维轮播</a><a class="indexlink" href="collection.html?browse=1">手动逛唱片架</a><a class="indexlink" href="#archive">浏览全部 40 套 ↓</a></div></div><figure class="hero" id="film-preview"><video controls playsinline preload="metadata" poster="shelf-poster.webp" src="shelf-preview-quick.mp4" aria-label="工作室唱片完整展示"></video><figcaption>Film Editions　/　19.13 秒 · 60 fps · 本轮主片《流光公路》 · <a href="shelf-preview.mp4">查看高清原片</a></figcaption></figure></section>
 <section id="archive" class="catalogue"><div class="toolbar"><h2>唱片目录<small>01—40</small></h2><div class="tabs" aria-label="浏览方式"><button data-mode="cover" aria-pressed="true">正封</button><button data-mode="disc" aria-pressed="false">盘标</button><button data-mode="spine" aria-pressed="false">盒脊</button></div></div><div id="grid" class="grid"></div></section><p class="album-credit">封面、盘标和盒脊由 B2W Studio 为 40 部工作室作品设计。三维陈列的编排参考 <a href="https://x.com/yixiang6688/status/2127591909258584370">CD Collection 演示</a>。成片无声。</p></main>
 <footer><span>BACK 2 WORK　/　FILM EDITIONS</span><a href="shelf/collection.png">完整盒脊排架图 ↗</a></footer></div>
 <dialog id="proof"><div class="dhead"><div><small id="code"></small><h2 id="nameplate"></h2></div><button class="close" id="closeProof" aria-label="关闭详情">关闭</button></div><div class="plates"><a id="coverLink"><img id="front" alt="正封原稿"></a><a id="discLink"><img id="label" alt="盘标原稿"></a></div><a id="spineLink"><img id="strip" class="stripe" alt="盒脊横排原稿"></a><div class="dfoot"><span id="details"></span><div><a id="view3d">在唱片架中打开</a><a id="film">作品页 ↗</a></div><div><button id="prev" aria-label="上一部">←</button><button id="next" aria-label="下一部">→</button></div></div></dialog>
@@ -26,10 +26,20 @@ function openRecord(i){
 }
 function render(){
  grid.className=mode==='spine'?'shelf':'grid';grid.replaceChildren();
- records.forEach((r,i)=>{const b=document.createElement('button');b.className='entry';b.setAttribute('aria-label',r.title);const img=new Image();img.loading=i<10?'eager':'lazy';img.alt='';img.src=mode==='spine'?'shelf/spines/'+id(r)+'.png':'thumbs/'+mode+'-'+id(r)+'.webp';
+ records.forEach((r,i)=>{const b=document.createElement('button');b.className='entry';b.setAttribute('aria-label',r.title);const img=new Image();img.loading='lazy';img.fetchPriority='low';img.alt='';img.src=mode==='spine'?'shelf/spines/'+id(r)+'.png':'thumbs/'+mode+'-'+id(r)+'.webp';
  const meta=document.createElement('span');meta.className='meta';const n=document.createElement('b');n.textContent=String(r.no).padStart(2,'0');meta.append(n,document.createTextNode(r.title));b.append(img,meta);b.onclick=()=>openRecord(i);grid.append(b);});
 }
 document.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{mode=b.dataset.mode;document.querySelectorAll('[data-mode]').forEach(t=>t.setAttribute('aria-pressed',String(t===b)));render()});
 closeProof.onclick=()=>proof.close();prev.onclick=()=>openRecord(choice-1);next.onclick=()=>openRecord(choice+1);
 proof.onkeydown=e=>{if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();openRecord(choice+(e.key==='ArrowRight'?1:-1))}};proof.onclick=e=>{if(e.target===proof&&!(e.clientX>=proof.getBoundingClientRect().left&&e.clientX<=proof.getBoundingClientRect().right&&e.clientY>=proof.getBoundingClientRect().top&&e.clientY<=proof.getBoundingClientRect().bottom))proof.close()};render();
-</script></body></html>
+</script><script>
+const albumFilm=document.querySelector('#film-preview video');
+document.querySelector('#play-film').addEventListener('click',event=>{
+  if(event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+  event.preventDefault();
+  albumFilm.scrollIntoView({block:'nearest',behavior:'instant'});
+  albumFilm.focus({preventScroll:true});
+  albumFilm.play().catch(()=>{});
+});
+</script>
+</body></html>
