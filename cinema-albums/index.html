@@ -1,0 +1,414 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B2W 影院专辑：整片做法 · B2W Studio</title>
+<meta name="description" content="影院开场、Three.js 唱片播放器与六版制作复盘">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="B2W 影院专辑：整片做法 · B2W Studio">
+<meta property="og:description" content="影院开场、Three.js 唱片播放器与六版制作复盘">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/cinema-albums.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods" aria-current="page">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="doc-wrap"><nav class="toc" aria-label="做法目录"><ol><li><a href="#1-35-秒怎么分">1. 35 秒怎么分</a></li><li><a href="#2-灵感与致谢">2. 灵感与致谢</a></li><li><a href="#3-实拍开场让照片像摄影机拍的">3. 实拍开场：让照片像摄影机拍的</a></li><li><a href="#4-b2w-灯箱同一套官网照片图层">4. B2W 灯箱：同一套官网照片图层</a></li><li><a href="#5-cd-播放器threejs-与逐帧导出">5. CD 播放器：Three.js 与逐帧导出</a></li><li><a href="#6-40-张封面盘标与盒脊">6. 40 张封面、盘标与盒脊</a></li><li><a href="#7-光盘方格镜头">7. 光盘方格镜头</a></li><li><a href="#8-拼接与检查">8. 拼接与检查</a></li><li><a href="#9-六版返工记录">9. 六版返工记录</a></li></ol></nav><article class="doc"><h1 id="b2w-影院专辑整片做法">B2W 影院专辑：整片做法</h1>
+<p><a href="../work/cinema-albums.html">观看成片 →</a> · <a href="../albums/">在线唱片展示 →</a></p>
+<p>B2W 官网的灵感来自影院门口的灯箱。这支片从两张影院门头实拍出发，把官网当时的 40 部作品做成一套 CD 专辑。开场的灯箱、19 秒的立体唱片展示、光盘方格和散场都用代码逐帧渲染。负责人完成最后的配乐，交付的有声源片为 34.225 秒，网页转码为约 34.2 秒。</p>
+<h2 id="1-35-秒怎么分">1. 35 秒怎么分</h2>
+<p>以下时间按 v6 无声画面母版（60 fps，共 2096 帧，34.933 秒）列出，供复做时定位。最后由负责人配乐输出的有声定稿为 34.225 秒，不能把母版帧号直接当成有声版的帧号。</p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>母版时间（秒）</th>
+<th style="text-align: right;">帧数</th>
+<th>画面</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0.00–1.60</td>
+<td style="text-align: right;">96</td>
+<td>3 号厅，从黑场淡入，双层视差慢移</td>
+</tr>
+<tr>
+<td>1.60–2.10</td>
+<td style="text-align: right;">30</td>
+<td>3、7 号厅灯箱对位叠化，平移不停</td>
+</tr>
+<tr>
+<td>2.10–3.40</td>
+<td style="text-align: right;">78</td>
+<td>7 号厅同速平移，最后渐暗，留 0.1 秒全黑</td>
+</tr>
+<tr>
+<td>3.40–6.50</td>
+<td style="text-align: right;">186</td>
+<td>B2W 灯箱两闪、拉远、打开宽银幕黑边，中英字幕淡入</td>
+</tr>
+<tr>
+<td>6.50–7.50</td>
+<td style="text-align: right;">60</td>
+<td>固定机位，白灯和字幕先灭，钨丝灯后灭</td>
+</tr>
+<tr>
+<td>7.50–11.90</td>
+<td style="text-align: right;">264</td>
+<td>唱片斜排、波浪、唱片架书脊</td>
+</tr>
+<tr>
+<td>11.90–15.40</td>
+<td style="text-align: right;">210</td>
+<td>15 张盘面方格，斜向波浪出场、独立旋转</td>
+</tr>
+<tr>
+<td>15.40–30.13</td>
+<td style="text-align: right;">884</td>
+<td>继续原 CD 展示：弧形、滚动波浪、开盒与翻背</td>
+</tr>
+<tr>
+<td>30.13–31.73</td>
+<td style="text-align: right;">96</td>
+<td>散场灯箱：先黑 0.2 秒，再亮起，最后 0.3 秒淡出</td>
+</tr>
+<tr>
+<td>31.73–34.93</td>
+<td style="text-align: right;">192</td>
+<td>官网黑底白字手写 logo 动画 2.4 秒，定格 0.8 秒</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="2-灵感与致谢">2. 灵感与致谢</h2>
+<ul>
+<li>影院门头来自负责人实拍的两张照片：3 号厅、7 号厅。我们从照片提取灯箱和灯光遮罩，做视差与胶片调色，只做照片后期，不用 AI 生成画面。</li>
+<li>CD 的四种排列与运镜复刻自 <strong>yi.xiang 的 3D CD Collection</strong>（Three.js + Blender）：<a href="https://x.com/yixiang6688/status/2127591909258584370">原帖 ↗</a>。Codex 重写了 Three.js 播放器、从参考片拟合位置与时间，在里面换上 B2W 的唱片作品，不是直接把原视频贴到页面上。</li>
+<li>盒脊的设计方法参考 <strong>Steven Lynn</strong> 的开源项目 <a href="https://github.com/stvlynn/spines">Spines ↗</a> 中的 cd-spine-art Skill：把极窄的印刷面当成一张独立海报排版。我们沿用这套思路，为每部作品另外设计了正封、盘标，片子专用的盒体再加双面印刷封底卡。</li>
+<li>开场、片中方格镜头和散场 logo 是 B2W 自己的设计。画面由代码逐帧渲染；配乐由负责人完成。</li>
+</ul>
+<h2 id="3-实拍开场让照片像摄影机拍的">3. 实拍开场：让照片像摄影机拍的</h2>
+<p>工程中的分工：scenes.py 负责素材、遮罩和单帧合成，opening_v4.py 负责机位与时间线，cine.py 负责调色。</p>
+<p><strong>先处理素材，再决定动法。</strong> 原始门头照片分别测出白色面板的上下边、左右边及数字中心。白灯遮罩用亮度和色差筛出连通区域，限制在灯箱附近，保留天花筒灯；钨丝灯按亮点面积与暖色分量筛选，另取暖色晕边和高斯模糊的环境溢光。为模拟灯泡熄灭，膨胀亮点遮罩后用 OpenCV 的 TELEA 补洞算法修复被过曝灯泡盖住的底图，再按白灯、钨丝灯强度分别合成。定稿照片段不再做闪灯；只让钨丝灯以约 ±3% 幅度、1.5 秒周期轻微呼吸。</p>
+<p>照片读取 2× 放大后的高清素材；遮罩在原尺寸计算后以双三次插值放大，有利于和原图对齐。画面前景不仅是白灯，还包括金属框、吊架、灯泡和晕边。手工沿轮廓画多边形、适当膨胀，羽化约 4–6 像素。背景用半分辨率补洞后恢复尺寸，对可能露出的窄边，从洞外向内延续约 38 像素的墙面颜色，避免亮边重影。</p>
+<p>7 号厅不能只把照片水平居中：对齐两个灯箱的左边、数字、右边三个地标，使用二次横向映射，再按上下边缘的相对高度纵向映射。灯箱中心统一到画面高度 40%。这样 0.5 秒叠化时轮廓相对稳定。</p>
+<p>以下是前后景位置与对位叠化的核心计算（省略素材初始化）：</p>
+<pre><code class="language-python">def photo_camera(t):
+    bg = (1.85 - t) * 50 / 1.6
+    return bg, 1.35 * bg
+
+# 前景 RGB 和光源图均先乘 alpha
+bg_dx, fg_dx = photo_camera(t)
+a = shift(alpha, fg_dx)
+frame = shift(background, bg_dx) * (1 - a[..., None])
+frame += shift(premultiplied_foreground, fg_dx)
+mix = ease_io((t - 1.6) / 0.5)
+frame = plate3.sample(t) * (1 - mix) + plate7.sample(t) * mix
+</code></pre>
+<p>相机向右，图像向左。两张照片共用同一段连续匀速轨迹，动态缩放恒为 1.0；1.6 秒内背景约移动 50px，前景约 67.5px。0.4 秒淡入；7 号厅最后 0.5 秒是整张照片同比例变暗，不是假装断电。</p>
+<p><strong>胶片处理顺序：</strong> 输入 RGB 转线性空间（约 2.2 次幂），光源图控制曝光（环境 0.17、光源 0.95），用 ACES 拟合曲线压高光并稍抬黑位；提取高亮作多尺度光晕（6、28、90px）和偏红橙的 halation 晕边。选定风格 B：暗部偏青，高光偏暖的分离色调。再加轻微边缘色散、暗角、以帧号为随机种子的颗粒。上下各 138px 纯黑，实际有效画幅约 2.39:1。照片仍是真实照片，这些是片内调色，不是把原照片重新生成。</p>
+<h2 id="4-b2w-灯箱同一套官网照片图层">4. B2W 灯箱：同一套官网照片图层</h2>
+<p>素材直接用官网 assets/theater 中五张对齐的图；<a href="https://github.com/opc8838-hub/movie/blob/main/site/theater.js">官网通电曲线（theater.js） ↗</a>。</p>
+<ul>
+<li>lb-dark.webp：透明底、未通电灯箱；</li>
+<li>lb-off.webp：透明底、白灯亮，按白灯强度改变 alpha；</li>
+<li>lb-bulbs.jpg：六颗钨丝灯的亮部，各自限制在画面对应竖条和下半区域，滤色合成；</li>
+<li>lb-bloom.png：白灯照出的外溢光，随白灯变化；</li>
+<li>b2w-mark.png：标志按原比例放进灯箱中央。</li>
+</ul>
+<p>在灯箱原坐标 1536×630 内做合成，再统一仿射变换到 1920×1080；这样边缘不会被多次缩放污染。灯泡不是画六个发光圆，而是按六个位置分别控制真实光层。</p>
+<pre><code class="language-python">out = bg * (1 - dark_alpha) + dark * dark_alpha
+a = lit_alpha * w
+out = out * (1 - a) + lit * a
+# bulb_mask 由六个空间遮罩乘各自亮度后合成
+out = 1 - (1 - out) * (1 - bulbs * bulb_mask)
+# 再合成 logo 和 bloom，统一放入镜头
+</code></pre>
+<p>通电先快闪两下：site_on 把时间除以 0.75 后，在曲线的 .13、.35 处分别打到 0.9/1.0 的白灯峰值，随后降回暗态；白灯逐渐升起，六颗钨丝灯以 0.1 的曲线时间为间隔开始升亮。4.0–6.4 秒缩放 1.30→1.0，用缓入缓出的曲线；相同进度把 138px 黑边收走。只拉远，不再推近。</p>
+<p>5.60 秒出中文字幕（52px），5.72 秒出英文（30px 粗体）。0.7 秒缓出，字距由额外 0.35em 收至正常、整体上移 8px，透明度 0→1。英文最终字距 6px，RGB 215，中文白色。6.5 秒固定机位：白灯、字幕 0.6 秒淡灭，钨丝灯晚 0.25 秒开始、0.7 秒降到 0；最后熄掉残留环境光，到全黑再切唱片。</p>
+<h2 id="5-cd-播放器threejs-与逐帧导出">5. CD 播放器：Three.js 与逐帧导出</h2>
+<p><a href="https://github.com/opc8838-hub/movie/tree/main/albums">本站 albums/player 源码 ↗</a> · <a href="https://github.com/opc8838-hub/font-animation">CellMotion 仓库 ↗</a>（工程位置：<code>work/back-to-work-cd/</code>；该目录目前无法直接公开访问）</p>
+<h3 id="场景不是一张图">场景不是一张图</h3>
+<p>jewel.js 用 Three.js 真实几何体搭唱片盒。透视相机视角 32°，z=6.55；盒体约 2.16×1.86，倒角挤出几何模拟塑料圆边，细圆柱做框、铰链与筋条，圆环与卡扣形成托盘和盘芯。透明盖、透明托盘有各自材质，纸张和盘标独立贴图。正封与内页随铰链旋转，底盒保持在另一组。片子专用副本还在托盘后加两张相反朝向的印刷平面（1.925×1.783），贴正封纹理，因此翻背时不止剩灰盘与塑料。</p>
+<p>环境贴图由几块虚拟摄影棚条形光源生成，经 PMREM 预滤波用于材质反射；玻璃使用透明度、粗糙度、划痕贴图，塑料边缘的高光根据世界坐标与反射方向计算。盘面背部的银色反射按观看角度拟合，不把参考视频帧当作纹理。书脊有独立纹理，唱片架镜头才看得清。</p>
+<pre><code class="language-javascript">// 简化的层级：每只盒子单独控制 root 和 hinge
+const root = new THREE.Group();
+const body = new THREE.Group();
+const hinge = new THREE.Group();
+root.add(body, hinge);
+const trayCard = new THREE.PlaneGeometry(1.925, 1.783);
+const back = new THREE.Mesh(trayCard, printedMaterial);
+back.position.set(.09, 0, -.062);
+back.rotation.y = Math.PI;
+body.add(back);
+// hinge 下放透明盖和印刷正封；body 下放托盘、盘面、封底
+scene.add(root);
+</code></pre>
+<h3 id="四种排列和镜头表">四种排列和镜头表</h3>
+<p>gallery.js 管每只盒子的可见性、位置、姿态、遮挡和开盖；showcase.js 读动作曲线、镜头时间及预拟合姿态。</p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>排列</th>
+<th>实现</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skew 斜排</td>
+<td>盒子沿斜向错位堆叠，按相对焦点的槽位给位置、旋转、深度</td>
+</tr>
+<tr>
+<td>wave 波浪</td>
+<td>盒子沿波形翻折成纵深阵列，第二次沿位置曲线滚动</td>
+</tr>
+<tr>
+<td>shelf 唱片架</td>
+<td>一整排盒子立起露书脊，焦点盒向前突出，侧面依次错开</td>
+</tr>
+<tr>
+<td>arc 弧形</td>
+<td>多盒沿弧形分散，中心盒尺寸接近正面构图</td>
+</tr>
+</tbody>
+</table></div>
+<p>最后 detail 是同一主角盒的开盖与翻背，不是第五种阵列。进入另一镜头时根据当前时间直接计算该镜头位置，不靠上一帧的惯性状态积累。</p>
+<p>desktop-clock.js 的 cuts 是录屏帧号，shots 是时间（秒），clock 把录屏时间映射到高清参考片时间。原 CD 段为 19.133 秒，以下均为段内时间：</p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>镜头</th>
+<th>cuts（录屏帧）</th>
+<th>shots（秒）</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>skew</td>
+<td>0–31</td>
+<td>0–1.533</td>
+</tr>
+<tr>
+<td>wave</td>
+<td>31–62</td>
+<td>1.533–3.100</td>
+</tr>
+<tr>
+<td>shelf</td>
+<td>62–88</td>
+<td>3.100–4.400</td>
+</tr>
+<tr>
+<td>arc</td>
+<td>88–119</td>
+<td>4.400–5.933</td>
+</tr>
+<tr>
+<td>wave（滚动）</td>
+<td>119–216</td>
+<td>5.933–10.800</td>
+</tr>
+<tr>
+<td>black</td>
+<td>216–229</td>
+<td>10.800–11.433</td>
+</tr>
+<tr>
+<td>detail</td>
+<td>229–383</td>
+<td>11.433–19.133</td>
+</tr>
+</tbody>
+</table></div>
+<pre><code class="language-javascript">const shots = ['skew', 'wave', 'shelf', 'arc', 'wave', 'black', 'detail'];
+const boundaries = [0, 1.533333, 3.1, 4.4, 5.933333, 10.8, 11.433333, 19.133333];
+// t 是录屏时钟中的秒数，之后通过 clock 查参考素材时间
+let i = 0;
+while (i &lt; 6 &amp;&amp; t &gt;= boundaries[i + 1]) i++;
+const shot = shots[i];
+</code></pre>
+<h3 id="不是凭感觉调速度逐帧拟合">不是凭感觉调速度：逐帧拟合</h3>
+<ol>
+<li>用 fit-desktop-clock.py 对齐用户录屏与高清参考。将参考和录屏的画面提取灰度特征，缩到 128×87（取前 81 行），计算候选帧差；限制时间近邻，用单调序列动态规划匹配，惩罚相邻时钟增量不连续。用 SIFT 特征与 RANSAC 仿射定位辅助匹配指定截图；镜头内部平滑时钟残差，但不把硬切平滑掉。</li>
+<li>fit-showcase.py 在 720×488 的参考画面里标出可见盒面的四个角，拟合 3D 位置及 ZXY 欧拉角；使用 least_squares 最小化四角投影与实际像素位置的距离，加姿态先验防止翻转解。开盖段提取暗底上盒子的轮廓，在 36 个方向上量投影边界，预测铰链与盒体联合轮廓，结合前帧姿态约束逐帧求解。</li>
+<li>fit-hinge.py、fit-entrances.py、fit-gallery-entry.py 等把铰链、入场、波形运动进一步分解拟合；fit-reflections.py 拟合反光随方向变化。保留关键点和平滑插值而非逐帧硬写颜色；把结果输出到 player 的校准数据和曲线 JS，再用参考与实际渲染同帧对照。</li>
+</ol>
+<p>例如简化的投影拟合目标：</p>
+<pre><code class="language-python">def residual(pose):
+    actual = project(case_corners, pose)  # 3D 四角投到屏幕
+    return np.r_[(actual - measured_quad).ravel(),
+                 (pose[3:] - rotation_prior) * 3]
+pose = least_squares(residual, initial_pose).x
+</code></pre>
+<h3 id="让播放器每次都渲染同一帧">让播放器每次都渲染同一帧</h3>
+<p>网页的流畅帧率不等于电影的固定帧率。render_showcase.py 在页面脚本运行前安装受控时钟，改写 performance.now 和 requestAnimationFrame。回调保存起来，不让系统自己决定下一帧；每次输入毫秒数，直接调用绘制函数，再读 canvas PNG，不录桌面屏幕。素材加载后才开始导出。</p>
+<pre><code class="language-javascript">// Playwright page.add_init_script 中
+window.renderClock = 0;
+window.requestAnimationFrame = cb =&gt; (window.drawSourceTime = cb, 1);
+Object.defineProperty(performance, 'now', {
+  value: () =&gt; window.renderClock
+});
+// 每次 page.evaluate 传入一个确定时间
+function grabFrame(ms) {
+  window.renderClock = ms;
+  window.drawSourceTime(ms);
+  return stage.toDataURL('image/png').split(',')[1];
+}
+</code></pre>
+<p>按 60 fps 输出 1148 帧。整段时间基使用 1/19200 秒（每帧 320 tick），渲染分辨率 1920×1300（维持原构图比例），上下各裁 110px 成 16:9。仅在运动明显的时间区间使用快门模糊：根据镜头在中心时刻前后各取 64 或 112 tick，三次像素按 0.25/0.50/0.25 加权；窗口边缘渐变权重，若子采样跨越硬切则舍弃并归一化，避免两镜头叠到一起。</p>
+<pre><code class="language-python">samples = [(tick - span, .25), (tick, .5), (tick + span, .25)]
+samples = [(s, w) for s, w in samples
+           if 0 &lt;= s &lt; end and shot_at(s) == shot_at(tick)]
+weight_sum = sum(w for s, w in samples)
+rgb = sum(grab(s / 19200 * 1000) * (w / weight_sum)
+          for s, w in samples)
+output = rgb[110:1190]  # 1920×1080
+</code></pre>
+<h3 id="只在片子里改顺序">只在片子里改顺序</h3>
+<p>不改公开播放器的原目录。电影副本加载前，用属性 setter 拦截 EDITIONS 初始化，将指定作品过滤并重新排列。先核对列表完整性，再进入场景；重写画布尺寸限制也通过 Playwright 的响应替换在内存中完成。</p>
+<pre><code class="language-javascript">let editions;
+Object.defineProperty(window, 'EDITIONS', {
+  configurable: true,
+  get: () =&gt; editions,
+  set(rows) {
+    const kept = rows.filter(r =&gt; !excluded.includes(r.slug));
+    const bySlug = new Map(kept.map(r =&gt; [r.slug, r]));
+    if (order.length !== bySlug.size ||
+        new Set(order).size !== bySlug.size ||
+        order.some(s =&gt; !bySlug.has(s))) throw Error('Invalid order');
+    editions = order.map(s =&gt; bySlug.get(s));
+  }
+});
+</code></pre>
+<p>40 张设计中电影用 35 张盒子：按影片需求去掉五张。流光公路保持环形位置 k=0；逐帧将盒体八角投影到画面，四分之一分辨率用凸包按前后遮挡顺序填充槽位掩码（开盖还算盖面的投影），统计可见像素面积 × 秒数。非中心槽位最显眼的四个偏移 +6、+5、+4、+7 分配给落指、插画立体世界、接住、盆栽园 DJ；四个全段可见面积为零的位置 −17…−14 留给不想抢镜的灰色唱片。目录页仍展示原 40 张，片中「40 部作品」指当时的作品库，而不是这一镜头同时出现的盒数。</p>
+<h2 id="6-40-张封面盘标与盒脊">6. 40 张封面、盘标与盒脊</h2>
+<p>输入为官网当时的封面与目录：编号、slug、作品名、时长、日期。design.py 为每张选一个印刷方向（如电影海报、时尚、对象特写、地图），以及主标题、纸色、墨色和点缀色，而不是所有作品套一个版。</p>
+<ul>
+<li>正封 1200×1200：按版式裁切或等比嵌入原图，排 B2W、编号、主标题、原片名和规格，加入轻纸张颗粒。如流光公路裁掉截图的工具区域保留彩色车身。</li>
+<li>盘标 1200×1200：重新按圆盘空间排版，图文避开中心透明孔；用径向遮罩留下约 75px 孔与透明圆外区域，银环及外缘用角度、半径函数计算反光。</li>
+<li>盒脊 1200px 长、约 96–123px 高：在窄条里布置标志、标题、编号、墨色和小缩略图，按物理盒脊方向贴图；三种印刷物保持同一色系，不等于把正封整体缩成一条。</li>
+<li>电影副本的封底卡使用相同作品正封图，左右翻面都能看到印刷；内侧仍显示印刷盘标。源码按同一编号关联 covers、discs、strips 与 editions.js。</li>
+</ul>
+<h2 id="7-光盘方格镜头">7. 光盘方格镜头</h2>
+<p>唱片架后插入 210 帧（3.5 秒）独立镜头。最终 discs_grid.py 固定 5 列×3 行，盘直径 270px、列距 340px、行距 334px，盘下编号及片名 19px、约 60% 不透明。作品色彩保持原样；以鲜艳盘为视觉主色，深色和浅色穿插，让同色系不要大片堆在一起。以下是定稿的指定布局，不是随机抽取：</p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>04 接住</td>
+<td>17 Quiet Hours</td>
+<td>07 盆栽园 DJ</td>
+<td>02 碳基社区展会</td>
+<td>39 Vision</td>
+</tr>
+<tr>
+<td>01 IdeaRing</td>
+<td>37 hely 海面</td>
+<td>05 流光公路</td>
+<td>24 东莞国贸</td>
+<td>03 Your present 眼镜</td>
+</tr>
+<tr>
+<td>23 插画立体世界</td>
+<td>11 三星堆升级</td>
+<td>28 keynote</td>
+<td>22 hely 漫步</td>
+<td>12 Back to Work</td>
+</tr>
+</tbody>
+</table></div>
+<p>前一版蜂窝排版曾按印刷区域 HSV 色相、饱和度、明度分组检查六邻，鲜艳约一半、深色三成、浅色两成，36 对相邻盘无同色系、20 个三角组无全鲜艳。方格版改为上面的 15 张指定配色，不沿用蜂窝的邻接断言。</p>
+<p>盘面各自用固定随机起始角、0.35 圈/秒 ±8% 的速度顺时针转。每帧取四个 180° 快门子样本（相对帧时间 −.1875、−.0625、.0625、.1875），平均旋转后的图案；盘芯和外缘银环从未旋转的原纹理取样再合成，模拟光源固定。文字只跟随盘的位移，不转动。</p>
+<pre><code class="language-python">delay = col * .06 + (2 - row) * .08
+u = 1 - (1 - np.clip((t - delay) / .8, 0, 1)) ** 5
+y = target_y + 150 * (1 - u)
+angle = phase + 360 * speed * t
+# 四个子时刻平均后，用固定的银环遮罩替换旋转结果
+spin = sum(warp(phase + 360 * speed * (t + dt/60))
+           for dt in (-.1875, -.0625, .0625, .1875)) / 4
+disc = spin * (1 - ring_mask) + warp(0) * ring_mask
+</code></pre>
+<p>第一张从左下开始，最后一张约 0.4 秒开始；0.8 秒内向上滑到位、不回弹、不缩放，靠近下边缘时限制可见度以免圆盘被截断，小字稍晚 0.05 秒淡入。1.2–3.1 秒极慢推近 1.00→1.03，盘继续转，3.1–3.5 秒全体淡出到黑。首尾是全黑帧，方便接前后的镜头。</p>
+<h2 id="8-拼接与检查">8. 拼接与检查</h2>
+<p>零件各自固定 1920×1080、60 fps、yuv420p、BT.709 / tv 色彩标签。v4 的三段直接用 FFmpeg concat、-c:v copy 拼接。v6 只对唱片段进行帧级裁切：在段内第 264 帧处分为 264 和 884 帧，CRF 10 高质量编码后，把 210 帧新镜头放进去。开场、方格、散场与 logo 均不重新渲染。</p>
+<pre><code class="language-text">opening_v4_sample.mp4   450
+showcase 前段           264
+discs_shot_grid.mp4     210
+showcase 后段           884
+ending.mp4              288
+总帧数                  2096
+</code></pre>
+<p>原工程检查报告的实际结果：v6 无声母版 2096 帧、34.933 秒，PTS 每 1/60 秒连续递增；开场、方格、结尾与对应源文件的解码像素全部一致；专辑段与原图逐帧对应，平均绝对误差 0.136（8 位像素）、PSNR 54.07 dB。比对 v5 非插入区间的 1886 帧，逐像素一致。</p>
+<p>每个接口前后取六帧并排：713 帧是唱片架，714–717 是原方格镜头的黑场，718 开始左下盘出现；923 是全黑，924 接原唱片近黑入场。另每 0.5 秒抽一帧做全片总览。对比相邻帧平均绝对差、Y 亮度变化与附近帧中位数，给突跳候选做对照图；区分闪灯、硬切、计划内黑场与意外花屏、跳帧。最后严格解码检查、核对首尾帧和逐帧时间戳，而不是只看总时长。</p>
+<p>负责人完成 4K 配乐定稿后，官网另转 1080p H.264、CRF 23、最高 4Mbps、AAC 192k 音轨与 faststart。该发布文件为有声成片，不是上面无声母版的再次拼接。</p>
+<h2 id="9-六版返工记录">9. 六版返工记录</h2>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>问题、意见</th>
+<th>改法与验证</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>v1</td>
+<td>初版开场 4.9 秒，两张照片硬切，缺少电影感；B2W 灯箱需要运动。唱片灰色面过多，个别作品入镜太多。</td>
+<td>先把已有开场、19.13 秒专辑段与新散场（亮灯 1.6 秒、官网手写 logo 3.2 秒）拼起来交审；做切点和 0.5 秒总览。下一版开场换胶片曲线，并在影片副本重排唱片。</td>
+</tr>
+<tr>
+<td>v2</td>
+<td>改为闪灯藏切点、灯箱推拉；负责人选风格 B（夜色），要求写「40 部作品，正在上映」并加英文。仍嫌盒子背面只见灰盘，英文太小，7 号厅闪灯没必要，灯箱拉远太快。</td>
+<td>以可见面积×时长逐帧测槽位，重排五张主角与四张灰封，保留 35 张。字幕先改为中文 46px、英文 22px。检查排除数、每段抽帧及镜头速度，再针对反馈做 v3。</td>
+</tr>
+<tr>
+<td>v3</td>
+<td>正面有封面并不够，翻背也要显示印刷；开场运动仍太多，衔接感不对。</td>
+<td>在电影副本加双面封底卡，不动已校准轨迹；英文 30px 粗体、中文 52px；7 号厅不闪，改为推向数字、匹配切到 B2W，B2W 拉远从 1.4 秒放到 2.4 秒。抽六种画面各两帧，逐盒标出印刷图案；390px 宽缩图确认字幕。开场仍被否。</td>
+</tr>
+<tr>
+<td>v4</td>
+<td>负责人要求两张实拍不闪、不推近，B2W 亮后不要再推进 CD。</td>
+<td>彻底放弃照片缩放，固定构图做双层视差，3→7 对位叠化；B2W 只拉远一次，固定机位熄灯。先交 7.5 秒单段，逐 0.1 秒抽帧、视差边缘放大、画机位曲线；负责人认可后直接拼，1886 帧逐像素对应源段。</td>
+</tr>
+<tr>
+<td>v5</td>
+<td>已确认 v4 后需要额外几秒同时展示多色盘面、每张一直在转，放书脊后。</td>
+<td>先做 17 张盘的蜂窝镜头（中心流光公路、五张重点盘完整），以 HSV 分类验证色彩相邻约束，固定银环高光、四子帧模糊；实测转速，插入 3.5 秒，不改开场结尾。</td>
+</tr>
+<tr>
+<td>v6</td>
+<td>负责人想换成目录页那种工整方格，从下往上出现；先看 3.5 秒样片再决定。</td>
+<td>15 张固定方格、盘下片名不转，斜向波浪依次上移，全部完整入镜、末帧全黑。认可后替换蜂窝镜头，检查两处拼接前后六帧；插入之外的 1886 帧与 v5 一致。最后由负责人配乐。</td>
+</tr>
+</tbody>
+</table></div>
+<p>经验：先做单镜头静帧和几秒钟样片，量过位置和时间再扩到 35 秒；被否的是整体运镜时，别继续往同一镜头加动作。可见的封底、托盘和盘面都是设计的一部分，不能只看正封。保留每段验收通过的零件，返工才不至于牵连全部画面。</p>
+<p><a href="../work/cinema-albums.html">返回成片 →</a> · <a href="../albums/">在线体验唱片展示 →</a></p></article></div>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+
+</body>
+</html>

@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('cinema-albums', os.environ.get('CINEMA_ALBUMS_SOURCE', 'B2W影院专辑_配乐成片.mp4')),
  ('idearing', r'E:\claude工作区\idearing-catch\final\IdeaRing_最终成片.mp4'),
  ('carbounity-expo', r'E:\claude工作区\expo-film\v2\work\out\full3.mp4'),
  ('yourpresent-eyewear', r'E:\claude工作区\movie-yp\src\yourpresent-eyewear.mp4'),
@@ -96,6 +97,8 @@ for slug, src in J:
             vf = f'scale=-2:{min(height, 1080) // 2 * 2}:flags=lanczos'
         else:
             vf = f'scale={min(width, 1080) // 2 * 2}:-2:flags=lanczos'
+    if slug == 'cinema-albums':
+        fps = 60  # 配乐定稿的平均帧率因尾帧略偏离 60
     vf += f',fps={fps}'
     maxrate = int(mr[:-1])
     for attempt in range(6):
@@ -103,7 +106,7 @@ for slug, src in J:
         cmd = [FF, '-y', '-v', 'error', '-threads', '3', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-vf', vf]
         cmd += ['-c:v', 'libx264', '-preset', 'faster', '-crf', crf, '-maxrate', f'{maxrate}k', '-bufsize', f'{maxrate * 2}k',
             '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-            '-threads', '3', '-filter_threads', '1', '-c:a', 'aac', '-b:a', '128k', '-movflags', '+faststart', tmp]
+            '-threads', '3', '-filter_threads', '1', '-c:a', 'aac', '-b:a', ('192k' if slug == 'cinema-albums' else '128k'), '-movflags', '+faststart', tmp]
         r = subprocess.run(cmd)
         if r.returncode != 0:
             break
