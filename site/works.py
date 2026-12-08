@@ -8,7 +8,7 @@ WORKS = [
   learned='固定机位让光照可以预计算。整片 2,054 帧的合成和编码约 3 分半，光照和人物预先渲染。调人物时先按原速看站姿，再决定要多少动作。',
   note='复刻练习。放映厅参考 @aidoga_lab 公开的 Blender 制作说明，场景和合成由 B2W 重新实现。屏幕和配乐来自 B2W 影院专辑，后排为 Volograms 真人动态采集。',
   note_link=('放映厅参考原帖', 'https://x.com/aidoga_lab/status/2129766587033129291'),
-  links=[('完整制作方法', 'screening-room/'), ('CellMotion 案例与 AI 规则', 'https://cellmotion.cn/screening-room/')]),
+  links=[('制作方法（中文）', 'screening-room/'), ('Production guide (English)', 'screening-room/en.html'), ('CellMotion 案例与 AI 规则', 'https://cellmotion.cn/screening-room/')]),
  dict(slug='cinema-albums', title='B2W 影院专辑', en='B2W Now Showing', line='代码动效', tag='原创', date='2026-12-06', ver='定稿', w=1920, h=1080, dur=34.225, poster=13.8,
   summary='B2W 官网的灵感来自影院门口的灯箱。这支片从真实影院的灯光开场，B2W 灯箱通电亮起，再把官网当时的 40 部作品做成 CD 专辑，一张张从架子上取下来。最后散场熄灯，落手写 logo。',
   how=['两张影院照片分别拆成灯箱前景和补洞后的背景，前景比后景多移动 35%，对位叠化，不用生成视频。', '官网灯箱照片图层按照通电曲线合成，快闪两下，2.4 秒拉远，字幕和白灯先淡出，钨丝灯随后熄灭。', 'Three.js 播放器逐帧按参考片时间表渲染；先量每个唱片位置的可见面积，再重排专辑，并在正封、盘面和封底卡上保留印刷设计。', '唱片架之后插入 3.5 秒光盘方格，15 张盘独立旋转，高光固定，按斜向波浪从下往上出现。'],

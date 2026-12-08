@@ -38,14 +38,16 @@ def rel(pre, u):
     return u if is_ext(u) else pre + u
 
 
-def page(title, desc, pre, body, active='', og=None, scripts=''):
+def page(title, desc, pre, body, active='', og=None, scripts='', lang='zh-CN', head=''):
+    english = lang == 'en'
+    labels = {'作品': 'Works', '手册': 'Handbook', '方法': 'Methods', '专辑展示': 'Albums'} if english else {}
     full = f'{title} · B2W Studio' if title else 'B2W Studio · Back 2 Work'
     img = og or 'assets/og.jpg'
     nav = ''.join(
-        f'<a href="{pre}{h}"{" aria-current=\"page\"" if active == k else ""}>{k}</a>'
+        f'<a href="{pre}{h}"{" aria-current=\"page\"" if active == k else ""}>{labels.get(k, k)}</a>'
         for k, h in [('作品', 'index.html#works'), ('手册', 'handbook/index.html'), ('方法', 'index.html#methods'), ('专辑展示', 'albums/')])
     return f'''<!doctype html>
-<html lang="zh-CN">
+<html lang="{lang}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -57,28 +59,36 @@ def page(title, desc, pre, body, active='', og=None, scripts=''):
 <meta property="og:image" content="{BASE}{img}">
 <link rel="icon" href="{pre}assets/favicon.png">
 <link rel="stylesheet" href="{pre}assets/style.css?v=20261205-albums">
-</head>
+{head}</head>
 <body>
-<a class="skip" href="#main">跳到正文</a>
+<a class="skip" href="#main">{'Skip to content' if english else '跳到正文'}</a>
 <header class="bar">
-  <a class="home" href="{pre}index.html" aria-label="B2W Studio 首页"><img src="{pre}assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
-  <nav aria-label="主导航">{nav}</nav>
+  <a class="home" href="{pre}index.html" aria-label="{'B2W Studio home' if english else 'B2W Studio 首页'}"><img src="{pre}assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="{'Main navigation' if english else '主导航'}">{nav}</nav>
 </header>
 <main id="main">
 {body}
 </main>
-{footer(pre)}
+{footer(pre, english)}
 {scripts}
 </body>
 </html>
 '''
 
 
-def footer(pre):
+def footer(pre, english=False):
+    credit = (
+        'Some of these films are studies based on other work, with references and credits on each project page. Rights remain with their respective owners. For corrections or removal, please '
+        if english else
+        '部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请'
+    )
+    contact = 'contact us on GitHub' if english else '在 GitHub 联系我们'
+    period = '.' if english else '。'
+    fields = 'Design · Film · Motion' if english else '设计 · 视频 · 动效'
     return f'''<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="{pre}assets/logo-write-light.mp4" aria-hidden="true"></video><img src="{pre}assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
 <footer class="colophon">
-  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
-  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+  <p>{credit}<a href="https://github.com/opc8838-hub/movie/issues">{contact}</a>{period}</p>
+  <p class="r">B2W Studio · 2026<br>{fields}</p>
 </footer>
 <script>
 (function(){{var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
@@ -281,32 +291,66 @@ def cinema_albums_page():
 
 def screening_room_page():
     folder = os.path.join(ROOT, 'screening-room')
-    with open(os.path.join(folder, 'guide.md'), encoding='utf-8') as f:
-        text = f.read()
-    with open(os.path.join(folder, 'ai-prompt.txt'), encoding='utf-8') as f:
-        prompt = f.read()
-    title = re.match(r'#\s+(.*)', text).group(1)
-    content = md_html(text, lambda url: url)
-    headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
-    toc = '<nav class="toc" aria-label="做法目录"><ol>' + ''.join(
-        f'<li><a href="#{E(anchor)}">{label}</a></li>' for anchor, label in headings
-    ) + '<li><a href="#ai-rules">复制制作规则</a></li></ol></nav>'
-    rules = f'''<section id="ai-rules" data-ai-rules>
-      <h2>复制制作规则</h2>
-      <label for="screening-prompt">可粘贴给 AI 的完整指令</label>
-      <textarea id="screening-prompt" readonly rows="9" style="display:block;width:100%;font:inherit;color:#000;background:#fff;border:1px solid #d6d6d6">{E(prompt)}</textarea>
-      <button type="button" data-copy-rules hidden>复制给 AI</button>
-      <p role="status" aria-live="polite"></p>
+    languages = (
+        dict(lang='zh-CN', suffix='', output='index.html', nav='做法目录',
+             desc='固定机位投影、逐帧光照、真人动态采集与可复制的制作规则',
+             watch='观看 34 秒完整影片', rules='复制制作规则', label='中文完整执行指令',
+             copy='复制给 AI', copied='已复制中文完整指令，可以粘贴给 AI。',
+             selected='已选中中文指令，请使用系统的复制操作。',
+             intro='把片源和输出路径换成自己的，再交给能操作 Blender 的 AI。',
+             read='展开查看完整指令', download='下载中文指令', kit='下载制作资料包',
+             switch='语言', index_links='<span lang="zh-CN" aria-current="page">中文</span><a href="en.html" lang="en" hreflang="en">English</a>',
+             rules_links='<span lang="zh-CN" aria-current="page">中文</span><a href="en.html#ai-rules" lang="en" hreflang="en">English</a>'),
+        dict(lang='en', suffix='.en', output='en.html', nav='Guide contents',
+             desc='Projector setup, precomputed lighting, volumetric capture and a copyable AI brief',
+             watch='Watch the full 34-second film', rules='Copy the production brief', label='Full English production brief',
+             copy='Copy for AI', copied='English brief copied. You can now paste it into your AI.',
+             selected='English brief selected. Use your system’s copy command.',
+             intro='Fill in your source and output paths, then give the brief to an AI that can run Blender.',
+             read='Read the full brief', download='Download English brief', kit='Download production kit',
+             switch='Language', index_links='<a href="./" lang="zh-CN" hreflang="zh-CN">中文</a><span lang="en" aria-current="page">English</span>',
+             rules_links='<a href="./#ai-rules" lang="zh-CN" hreflang="zh-CN">中文</a><span lang="en" aria-current="page">English</span>'),
+    )
+    for item in languages:
+        suffix = item['suffix']
+        with open(os.path.join(folder, f'guide{suffix}.md'), encoding='utf-8') as file:
+            guide = file.read()
+        prompt_file = f'ai-prompt{suffix}.txt'
+        with open(os.path.join(folder, prompt_file), encoding='utf-8') as file:
+            prompt = file.read()
+        title = re.match(r'#\s+(.*)', guide).group(1)
+        content = md_html(guide, lambda url: url)
+        headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
+        toc = f'<nav class="toc" aria-label="{E(item["nav"])}"><ol>' + ''.join(
+            f'<li><a href="#{E(anchor)}">{label}</a></li>' for anchor, label in headings
+        ) + f'<li><a href="#ai-rules">{E(item["rules"])}</a></li></ol></nav>'
+        rules = f'''<section class="screening-rulebox" id="ai-rules" data-ai-rules aria-labelledby="screening-rules">
+      <h2 id="screening-rules">{E(item["rules"])}</h2>
+      <p>{E(item["intro"])}</p>
+      <nav class="screening-language" aria-label="{E(item["switch"])}">{item["rules_links"]}</nav>
+      <button type="button" data-copy-rules hidden>{E(item["copy"])}</button>
+      <p role="status" aria-live="polite" data-copied="{E(item["copied"])}" data-selected="{E(item["selected"])}"></p>
+      <details>
+        <summary>{E(item["read"])}</summary>
+        <textarea aria-label="{E(item["label"])}" readonly rows="12">{E(prompt)}</textarea>
+      </details>
+      <p><a href="{prompt_file}" download>{E(item["download"])}</a> · <a href="screening-room-kit.zip" download>{E(item["kit"])}</a></p>
     </section>'''
-    body = f'''<div class="doc-wrap">{toc}<article class="doc">
-      <p><a href="../work/virtual-screening.html">观看 34 秒完整影片 →</a></p>
+        body = f'''<div class="doc-wrap">{toc}<article class="doc">
+      <nav class="screening-language" aria-label="{E(item["switch"])}">{item["index_links"]}</nav>
+      <p><a href="../work/virtual-screening.html">{E(item["watch"])} →</a> · <a href="#ai-rules">{E(item["rules"])}</a></p>
       {content}{rules}
     </article></div>'''
-    write('screening-room/index.html', page(
-        title, '固定机位投影、逐帧光照、真人动态采集与可复制的制作规则',
-        '../', body, active='方法', og='media/virtual-screening.jpg',
-        scripts='<script type="module" src="copy-rules.js"></script>',
-    ))
+        canonical = BASE + 'screening-room/' + ('en.html' if suffix else '')
+        head = f'''<link rel="canonical" href="{canonical}">
+<link rel="alternate" hreflang="zh-CN" href="{BASE}screening-room/">
+<link rel="alternate" hreflang="en" href="{BASE}screening-room/en.html">
+<link rel="stylesheet" href="method.css?v=20261208-guide">'''
+        write(f'screening-room/{item["output"]}', page(
+            title, item['desc'], '../', body, active='方法', og='media/virtual-screening.jpg',
+            scripts='<script type="module" src="copy-rules.js?v=20261208-guide"></script>',
+            lang=item['lang'], head=head,
+        ))
 
 
 shutil.copy(os.path.join(HERE, 'style.css'), os.path.join(ROOT, 'assets', 'style.css'))
