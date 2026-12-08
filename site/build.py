@@ -279,6 +279,36 @@ def cinema_albums_page():
     write('cinema-albums/index.html', page(title, '影院开场、Three.js 唱片播放器与六版制作复盘', '../', body, active='方法', og='media/cinema-albums.jpg'))
 
 
+def screening_room_page():
+    folder = os.path.join(ROOT, 'screening-room')
+    with open(os.path.join(folder, 'guide.md'), encoding='utf-8') as f:
+        text = f.read()
+    with open(os.path.join(folder, 'ai-prompt.txt'), encoding='utf-8') as f:
+        prompt = f.read()
+    title = re.match(r'#\s+(.*)', text).group(1)
+    content = md_html(text, lambda url: url)
+    headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
+    toc = '<nav class="toc" aria-label="做法目录"><ol>' + ''.join(
+        f'<li><a href="#{E(anchor)}">{label}</a></li>' for anchor, label in headings
+    ) + '<li><a href="#ai-rules">复制制作规则</a></li></ol></nav>'
+    rules = f'''<section id="ai-rules" data-ai-rules>
+      <h2>复制制作规则</h2>
+      <label for="screening-prompt">可粘贴给 AI 的完整指令</label>
+      <textarea id="screening-prompt" readonly rows="9" style="display:block;width:100%;font:inherit;color:#000;background:#fff;border:1px solid #d6d6d6">{E(prompt)}</textarea>
+      <button type="button" data-copy-rules hidden>复制给 AI</button>
+      <p role="status" aria-live="polite"></p>
+    </section>'''
+    body = f'''<div class="doc-wrap">{toc}<article class="doc">
+      <p><a href="../work/virtual-screening.html">观看 34 秒完整影片 →</a></p>
+      {content}{rules}
+    </article></div>'''
+    write('screening-room/index.html', page(
+        title, '固定机位投影、逐帧光照、真人动态采集与可复制的制作规则',
+        '../', body, active='方法', og='media/virtual-screening.jpg',
+        scripts='<script type="module" src="copy-rules.js"></script>',
+    ))
+
+
 shutil.copy(os.path.join(HERE, 'style.css'), os.path.join(ROOT, 'assets', 'style.css'))
 shutil.copy(os.path.join(HERE, 'theater.js'), os.path.join(ROOT, 'assets', 'theater.js'))
 home()
@@ -286,5 +316,6 @@ work_pages()
 handbook()
 jd_page()
 cinema_albums_page()
+screening_room_page()
 write('.nojekyll', '')
 print('built', len(WORKS), 'works')

@@ -19,7 +19,7 @@
   <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a><a href="../albums/">专辑展示</a></nav>
 </header>
 <main id="main">
-<div class="marquee-top"><span class="lb on" data-num="01" aria-hidden="true"></span></div>
+<div class="marquee-top"><span class="lb on" data-num="02" aria-hidden="true"></span></div>
 <section class="screen"><video controls playsinline preload="metadata" poster="../media/cinema-albums.jpg" src="../media/cinema-albums.mp4" width="1920" height="1080" style="--ar:1920/1080;--arn:1.7778"></video></section>
 <section class="info">
   <div><h1>B2W 影院专辑</h1><p class="en">B2W Now Showing</p><dl class="facts"><dt>类型</dt><dd>代码动效</dd><dt>性质</dt><dd>原创</dd><dt>时间</dt><dd>2026-12-06</dd><dt>版本</dt><dd>定稿</dd><dt>规格</dt><dd>0:34 · 1920×1080</dd></dl></div>
@@ -28,11 +28,11 @@
     <section><h2>怎么做的</h2><ul><li>两张影院照片分别拆成灯箱前景和补洞后的背景，前景比后景多移动 35%，对位叠化，不用生成视频。</li><li>官网灯箱照片图层按照通电曲线合成，快闪两下，2.4 秒拉远，字幕和白灯先淡出，钨丝灯随后熄灭。</li><li>Three.js 播放器逐帧按参考片时间表渲染；先量每个唱片位置的可见面积，再重排专辑，并在正封、盘面和封底卡上保留印刷设计。</li><li>唱片架之后插入 3.5 秒光盘方格，15 张盘独立旋转，高光固定，按斜向波浪从下往上出现。</li></ul></section>
     <section><h2>学到了什么</h2><p>开场从闪灯、推近、拉远再推近，改为两张实拍照片只平移、对位叠化，B2W 灯箱只拉远一次。先看单段样片，再拼整片；唱片不只要正面好看，翻背时也要看到印刷图案。</p></section>
     <section class="note"><h2>注明</h2><p>原创工作室展示片。B2W 官网的灵感来自影院门口的灯箱，开场用的是负责人在影院拍的两张门头照片；照片只做明暗调整等胶片调色处理，没有 AI 生成画面。B2W 灯箱用官网灯箱照片图层合成。CD 展示的四种排列和运镜复刻自 yi.xiang 的 3D CD Collection（Three.js + Blender），我们用 Codex 重写播放器，换上 B2W 当时的 40 支作品。盒脊设计参考 Steven Lynn 开源项目 Spines 的 cd-spine-art Skill，并延伸到正封、盘面和封底卡。全片由代码逐帧渲染，配乐由负责人完成。 <a href="https://x.com/yixiang6688/status/2127591909258584370" target="_blank" rel="noopener">yi.xiang 原帖 ↗</a></p></section>
-    <p class="more"><a href="../albums/">在线唱片展示 →</a><a href="../cinema-albums/">完整做法：影院开场与 CD 播放器 →</a><a href="https://github.com/stvlynn/spines" target="_blank" rel="noopener">Spines / cd-spine-art ↗</a></p>
+    <p class="more"><a href="../albums/">在线唱片展示 →</a><a href="../work/virtual-screening.html">在虚拟放映厅观看 →</a><a href="../cinema-albums/">完整做法：影院开场与 CD 播放器 →</a><a href="https://github.com/stvlynn/spines" target="_blank" rel="noopener">Spines / cd-spine-art ↗</a></p>
   </div>
 </section>
 
-<nav class="pager" aria-label="上一个和下一个作品"><a href="pixel-fish.html"><small>← 上一个</small>像素鱼群</a><a href="idearing.html"><small>下一个 →</small>IdeaRing 落指</a></nav>
+<nav class="pager" aria-label="上一个和下一个作品"><a href="virtual-screening.html"><small>← 上一个</small>B2W 虚拟放映厅</a><a href="idearing.html"><small>下一个 →</small>IdeaRing 落指</a></nav>
 </main>
 <div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
 <footer class="colophon">

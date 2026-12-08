@@ -2,13 +2,20 @@
 # tag：客户项目 / 合作项目 / Demo / 复刻练习 / 自有品牌 / 原创
 # poster：封面取第几秒；parts：一个作品有多段视频时用；draft=True：资料留着，暂不上站
 WORKS = [
+ dict(slug='virtual-screening', title='B2W 虚拟放映厅', en='A Virtual Screening Room', line='代码动效', tag='复刻练习', date='2026-12', ver='真人采集版', w=1920, h=1080, dur=34.233, poster=12.8,
+  summary='给 B2W 影院专辑搭了间虚拟放映厅。银幕亮起来，墙上有了光，地板上有了倒影。整间房的光影跟着影片逐帧变化。',
+  how=['在 Blender 搭黑盒房间、白幕和固定相机。用天花板上的聚光灯投影片源，先验证银幕、墙面和地板。', '用 Cycles 预计算固定房间的光照，再用 Python 把每帧影片的颜色和人物倒影合成到场景里。', '前排是骨骼动画，右后方是 Volograms 的真人动态扫描。选用安静站立和垂手的片段，原音轨随整片保留。'],
+  learned='固定机位让光照可以预计算。整片 2,054 帧的合成和编码约 3 分半，光照和人物预先渲染。调人物时先按原速看站姿，再决定要多少动作。',
+  note='复刻练习。放映厅参考 @aidoga_lab 公开的 Blender 制作说明，场景和合成由 B2W 重新实现。屏幕和配乐来自 B2W 影院专辑，后排为 Volograms 真人动态采集。',
+  note_link=('放映厅参考原帖', 'https://x.com/aidoga_lab/status/2129766587033129291'),
+  links=[('完整制作方法', 'screening-room/'), ('CellMotion 案例与 AI 规则', 'https://cellmotion.cn/screening-room/')]),
  dict(slug='cinema-albums', title='B2W 影院专辑', en='B2W Now Showing', line='代码动效', tag='原创', date='2026-12-06', ver='定稿', w=1920, h=1080, dur=34.225, poster=13.8,
   summary='B2W 官网的灵感来自影院门口的灯箱。这支片从真实影院的灯光开场，B2W 灯箱通电亮起，再把官网当时的 40 部作品做成 CD 专辑，一张张从架子上取下来。最后散场熄灯，落手写 logo。',
   how=['两张影院照片分别拆成灯箱前景和补洞后的背景，前景比后景多移动 35%，对位叠化，不用生成视频。', '官网灯箱照片图层按照通电曲线合成，快闪两下，2.4 秒拉远，字幕和白灯先淡出，钨丝灯随后熄灭。', 'Three.js 播放器逐帧按参考片时间表渲染；先量每个唱片位置的可见面积，再重排专辑，并在正封、盘面和封底卡上保留印刷设计。', '唱片架之后插入 3.5 秒光盘方格，15 张盘独立旋转，高光固定，按斜向波浪从下往上出现。'],
   learned='开场从闪灯、推近、拉远再推近，改为两张实拍照片只平移、对位叠化，B2W 灯箱只拉远一次。先看单段样片，再拼整片；唱片不只要正面好看，翻背时也要看到印刷图案。',
   note='原创工作室展示片。B2W 官网的灵感来自影院门口的灯箱，开场用的是负责人在影院拍的两张门头照片；照片只做明暗调整等胶片调色处理，没有 AI 生成画面。B2W 灯箱用官网灯箱照片图层合成。CD 展示的四种排列和运镜复刻自 yi.xiang 的 3D CD Collection（Three.js + Blender），我们用 Codex 重写播放器，换上 B2W 当时的 40 支作品。盒脊设计参考 Steven Lynn 开源项目 Spines 的 cd-spine-art Skill，并延伸到正封、盘面和封底卡。全片由代码逐帧渲染，配乐由负责人完成。',
   note_link=('yi.xiang 原帖', 'https://x.com/yixiang6688/status/2127591909258584370'),
-  links=[('在线唱片展示', 'albums/'), ('完整做法：影院开场与 CD 播放器', 'cinema-albums/'), ('Spines / cd-spine-art', 'https://github.com/stvlynn/spines')]),
+  links=[('在线唱片展示', 'albums/'), ('在虚拟放映厅观看', 'work/virtual-screening.html'), ('完整做法：影院开场与 CD 播放器', 'cinema-albums/'), ('Spines / cd-spine-art', 'https://github.com/stvlynn/spines')]),
  dict(slug='idearing', title='IdeaRing 落指', en='IdeaRing Ring Catch', line='AI 短片', tag='客户项目', date='2026-11-29', ver='定稿', w=1080, h=1080, dur=13.1, poster=4.0,
   summary='给智能戒指 IdeaRing 做的预售短片。黑底材质特写开场，戒指落下、正好套进竖起的食指，镜头再拉远成品牌海报。',
   how=['起步素材只有一张海报和一段低清录屏。Codex 先照着重建高清产品图：镜面外圈、白色面板、U 形细缝、V 形凹口、内圈传感器窗，之后每张图都带同一段产品描述，锁住设计。', '关键帧只定起点和终点，每张里手的姿势都不同。给海螺 MiniMax-H3-Max 的提示词只写物理：重力加速、磕到指尖一侧、晃着摩擦下滑、手指受力下沉，具体动作让它自己演。', '代码负责节奏和收尾：下落按重力重排时间，碰到指尖的时刻和《接住》一样在 1.33 秒；接住后加卸力回弹和呼吸般的微动；结尾从一帧外扩成大图，绕固定点拉远，海报文字跟着镜头逐行浮现。'],
@@ -277,6 +284,7 @@ WORKS = [
 ]
 METHODS = [
  ('工作室手册', '工作流、审美原则、镜头选择、模板、技术规范、交片复盘', 'handbook/index.html'),
+ ('虚拟放映厅制作方法', 'Blender 投影、逐帧光照、真人采集与可复制的 AI 规则', 'screening-room/'),
  ('影院专辑制作方法', '实拍灯箱、Three.js 唱片播放器、逐帧导出与六版返工', 'cinema-albums/'),
  ('歌词踩点剪辑法', 'jd 拉斯维加斯 MV 的完整复盘，带可播放时间轴', 'jd-lasvegas/guide/'),
  ('动态语法六条', 'hely 玻璃片：节拍网格、冲击帧变速、动作对位', 'hely-glass/'),

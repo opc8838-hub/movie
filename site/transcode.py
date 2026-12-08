@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('virtual-screening', os.environ.get('VIRTUAL_SCREENING_SOURCE', 'B2W-放映厅-真人观众版-1080p60.mp4')),
  ('cinema-albums', os.environ.get('CINEMA_ALBUMS_SOURCE', 'B2W影院专辑_配乐成片.mp4')),
  ('idearing', r'E:\claude工作区\idearing-catch\final\IdeaRing_最终成片.mp4'),
  ('carbounity-expo', r'E:\claude工作区\expo-film\v2\work\out\full3.mp4'),
