@@ -278,15 +278,15 @@ def jd_page():
     write('jd-lasvegas/index.html', page('拉斯维加斯歌词 MV 复盘', '方法复盘、执行方案和脚本', '../', body, active='方法'))
 
 
-def cinema_albums_page():
-    text = open(os.path.join(ROOT, 'cinema-albums', 'README.md'), encoding='utf-8').read()
+def method_page(slug, desc):
+    text = open(os.path.join(ROOT, slug, 'README.md'), encoding='utf-8').read()
     title = re.match(r'#\s+(.*)', text).group(1)
     content = md_html(text, lambda u: u)
     headings = re.findall(r'<h2 id="([^"]+)">(.*?)</h2>', content)
     toc = '<nav class="toc" aria-label="做法目录"><ol>' + ''.join(
         f'<li><a href="#{E(anchor)}">{label}</a></li>' for anchor, label in headings) + '</ol></nav>'
     body = f'<div class="doc-wrap">{toc}<article class="doc">{content}</article></div>'
-    write('cinema-albums/index.html', page(title, '影院开场、Three.js 唱片播放器与六版制作复盘', '../', body, active='方法', og='media/cinema-albums.jpg'))
+    write(f'{slug}/index.html', page(title, desc, '../', body, active='方法', og=f'media/{slug}.jpg'))
 
 
 def screening_room_page():
@@ -359,7 +359,8 @@ home()
 work_pages()
 handbook()
 jd_page()
-cinema_albums_page()
+method_page('cinema-albums', '影院开场、Three.js 唱片播放器与六版制作复盘')
+method_page('dongguan', '东莞城市宣传片的半弧构图、逐帧动作和 32 个镇街的快切')
 screening_room_page()
 write('.nojekyll', '')
 print('built', len(WORKS), 'works')

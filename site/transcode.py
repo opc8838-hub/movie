@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('dongguan', os.environ.get('DONGGUAN_SOURCE', 'Dongguan-V19.mp4')),
  ('virtual-screening', os.environ.get('VIRTUAL_SCREENING_SOURCE', 'B2W-放映厅-真人观众版-1080p60.mp4')),
  ('cinema-albums', os.environ.get('CINEMA_ALBUMS_SOURCE', 'B2W影院专辑_配乐成片.mp4')),
  ('idearing', r'E:\claude工作区\idearing-catch\final\IdeaRing_最终成片.mp4'),
@@ -98,6 +99,8 @@ for slug, src in J:
             vf = f'scale=-2:{min(height, 1080) // 2 * 2}:flags=lanczos'
         else:
             vf = f'scale={min(width, 1080) // 2 * 2}:-2:flags=lanczos'
+    if slug == 'dongguan':
+        fps = 24
     if slug == 'cinema-albums':
         fps = 60  # 配乐定稿的平均帧率因尾帧略偏离 60
     vf += f',fps={fps}'
@@ -105,9 +108,10 @@ for slug, src in J:
     for attempt in range(6):
         print('encode', slug, vf, 'CRF', crf, 'maxrate', maxrate, flush=True)
         cmd = [FF, '-y', '-v', 'error', '-threads', '3', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-vf', vf]
+        audio = ['-c:a', 'copy'] if slug == 'dongguan' else ['-c:a', 'aac', '-b:a', ('192k' if slug == 'cinema-albums' else '128k')]
         cmd += ['-c:v', 'libx264', '-preset', 'faster', '-crf', crf, '-maxrate', f'{maxrate}k', '-bufsize', f'{maxrate * 2}k',
             '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
-            '-threads', '3', '-filter_threads', '1', '-c:a', 'aac', '-b:a', ('192k' if slug == 'cinema-albums' else '128k'), '-movflags', '+faststart', tmp]
+            '-threads', '3', '-filter_threads', '1', *audio, '-movflags', '+faststart', tmp]
         r = subprocess.run(cmd)
         if r.returncode != 0:
             break
