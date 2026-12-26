@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>影 D 弧形巨幕厅 · 幕光版做法 · B2W Studio</title>
+<meta name="description" content="影 D 弧形巨幕厅放映 Today on Earth 的幕布边缘回光做法与片尾对照">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="影 D 弧形巨幕厅 · 幕光版做法 · B2W Studio">
+<meta property="og:description" content="影 D 弧形巨幕厅放映 Today on Earth 的幕布边缘回光做法与片尾对照">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/cinema-d-rim.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods" aria-current="page">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="doc-wrap"><nav class="toc" aria-label="做法目录"><ol><li><a href="#片尾为什么显得窄">片尾为什么显得窄</a></li><li><a href="#补一点幕布边缘的回光">补一点幕布边缘的回光</a></li><li><a href="#渲染与复用">渲染与复用</a></li><li><a href="#制作与声音说明">制作与声音说明</a></li></ol></nav><article class="doc"><h1 id="影-d-弧形巨幕厅--幕光版做法">影 D 弧形巨幕厅 · 幕光版做法</h1>
+<p><a href="../work/today-on-earth-cinema.html">播放 42 秒成片 →</a></p>
+<p>把 16:9 的《Today on Earth 宣传片》放进宽高比 2.06:1 的弧形巨幕厅。除了放映光束、漂浮尘埃和座椅受光，这个版本专门解决了一个容易忽略的问题：暗场片尾里，幕布两边为什么消失了？</p>
+<p><img alt="同一片尾对照，左为原版，右为保留幕布边缘回光的幕光版" src="compare.jpg" /></p>
+<h2 id="片尾为什么显得窄">片尾为什么显得窄</h2>
+<p>实体弧幕宽高比是 2.06:1，而影片是 16:9。居中放映后，幕布左右两端各有约 6.85% 的宽度没有直接投影。</p>
+<p>到了片尾地球和白字出现时，影片本身的黑背景和两侧未投影的暗区几乎连成一片，很难分辨弧幕的实际边界。用白场在输出画面的第 500 行实测，开头、34 秒、40 秒的有效投影宽度分别约为 874、878、879 像素——镜头只是在缓慢移动，投影并没有缩窄。</p>
+<h2 id="补一点幕布边缘的回光">补一点幕布边缘的回光</h2>
+<p>幕光版保留影片原比例与取景，没有拉伸或裁切画面。做法分两步：</p>
+<ol>
+<li>按当前帧的室内受光估算漫反射，再从低分辨率反射图读取相邻画面的亮度。</li>
+<li>离投影边界越远，溢光衰减越多；同时沿弧幕上下轨道和左右边缘补入少量回光，让未投影的布面在暗场里依然能辨出层次和弧度。</li>
+</ol>
+<p>回光亮度系数按画面目视校准，未对真实银幕布面做反射率实测。</p>
+<h2 id="渲染与复用">渲染与复用</h2>
+<p>这支片沿用影 D 弧形巨幕厅的底图、曲率、固定运镜、分区受光和 v3 投影光束（光束散射随银幕亮区分布实时变化，黑场时归零）。全片 1,010 帧、24 fps、42.08 秒，用放映时间驱动漂浮尘埃，按全片进度小幅移动机位。</p>
+<p>在 Intel HD 630 核显（OpenCL + Quick Sync）且已有深度与光照缓存的情况下，整片渲染耗时约 55 秒。</p>
+<p><a href="../work/today-on-earth-cinema.html">回到成片 →</a></p>
+<h2 id="制作与声音说明">制作与声音说明</h2>
+<p>画面为虚拟放映厅合成：底图结合 Blender 几何与光照预计算，由 Python 和 OpenCL 逐帧合成银幕投影、光束散射和幕边回光。原声沿用《Today on Earth 宣传片》v1（参考 iPhone Duo 宣传片），音乐版权归原作者，这里仅作学习展示。</p></article></div>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+
+</body>
+</html>

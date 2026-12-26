@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ET5T 棚拍灯光秀：换一条解题路线 · B2W Studio</title>
+<meta name="description" content="ET5T 棚拍灯光秀：实拍线性光解耦与 48 光区光传输矩阵">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="ET5T 棚拍灯光秀：换一条解题路线 · B2W Studio">
+<meta property="og:description" content="ET5T 棚拍灯光秀：实拍线性光解耦与 48 光区光传输矩阵">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/et5t.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods" aria-current="page">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="doc-wrap"><nav class="toc" aria-label="做法目录"><ol><li><a href="#先看原来的路线卡在哪">先看原来的路线卡在哪</a></li><li><a href="#降维做法实拍解耦--48-光区传输矩阵">降维做法：实拍解耦 + 48 光区传输矩阵</a></li><li><a href="#五版细节打磨">五版细节打磨</a></li><li><a href="#说明">说明</a></li></ol></nav><article class="doc"><h1 id="et5t-棚拍灯光秀换一条解题路线">ET5T 棚拍灯光秀：换一条解题路线</h1>
+<p><a href="../work/et5t-studio.html">播放 32 秒成片 →</a></p>
+<p>黑灯下银色 ET5T 沉在暗处，三条平行 LED 尾灯依次亮起；背景彩幕像呼吸的雾一样流动，光顺着机盖边、前窗和裙边落到地上；吊顶整片亮起那一刻，冷银色车漆的高光立了起来。</p>
+<p><img alt="暗灯氛围下的 ET5T 与呼吸彩幕" src="studio-dark.jpg" /></p>
+<p><img alt="吊顶亮起后的冷银色车漆与反射" src="studio-bright.jpg" /></p>
+<h2 id="先看原来的路线卡在哪">先看原来的路线卡在哪</h2>
+<p>前期没有原厂 CAD，市面现成模型前脸不对，又约定不直接把原照贴回车上，因此第一轮路线在 Blender 里用 Python 从零建了 192 个三维零件（截面放样、三次 B 样条、形态键），一路迭代到 V17。</p>
+<p>轮廓自检数字很好看：73 个轮廓点平均偏差只有 0.67 像素。但汽车漆面是镜面高光材质，曲面法线只要有一点偏差，高光走线就会发歪。放大看前脸、轮毂和尾灯，依然带着塑料感。</p>
+<p><img alt="整车对比：上方为纯三维建模 V17，下方为实拍线性解耦与光传输矩阵方案" src="compare-car.jpg" /></p>
+<h2 id="降维做法实拍解耦--48-光区传输矩阵">降维做法：实拍解耦 + 48 光区传输矩阵</h2>
+<p>重新审视需求后发现：镜头是固定左侧机位，车身不动，只有棚顶灯和背景彩幕在变——没必要硬用代码捏一辆假车。于是保留已搭好的三维摄影棚，把管线拆成两件事：</p>
+<ol>
+<li><strong>实拍车身线性光解耦</strong>：对实拍车身做超分、精抠和线性光解耦（unmix），把原照漆面上自带的蓝红反光剥离，还原为“中性无色银漆基底 + 车窗/机盖/车尾动态反光掩膜”。漆面不再写死原色，颜色全部交给后续动态灯光。</li>
+<li><strong>48 光区光传输矩阵</strong>：把背景彩幕切成 12×4 共 48 个小光区，每 3 个一组编入 RGB 通道，让 Blender Cycles 离线跑 16 张响应图，打包成棚面和车身的光传输矩阵；同时把吊顶拆成 7 个分区单独算光。</li>
+</ol>
+<p>之后无论怎么改彩幕流动效果或开关灯节奏，都不必重渲 Blender。合成每一帧，只需要用当前彩幕的 48 个光区做一次矩阵乘法，地面反弹光、黑墙溢色和车漆冷暖变化都会同步算出来。</p>
+<p><img alt="前脸与轮毂局部对比" src="compare-front.jpg" /></p>
+<p><img alt="车尾与三条平行 LED 尾灯对比" src="compare-tail.jpg" /></p>
+<h2 id="五版细节打磨">五版细节打磨</h2>
+<ul>
+<li>吊顶亮度按真棚实拍数值校准，拉回通透质感；</li>
+<li>不用一排排依次亮起的扫光，改成整片散开、带少量过冲的真实面光源；</li>
+<li>照着实拍特写重画三条带细黑缝的平行 LED 尾灯；</li>
+<li>车底裙边漏光按实拍衰减分布用程序干净重画，去掉压缩碎块，颜色实时取正后方那段彩幕；</li>
+<li>背景彩幕改成无散度涡旋气流驱动的呼吸雾效，片尾接入 B2W 与蔚来标识的收尾动画。</li>
+</ul>
+<p><a href="../work/et5t-studio.html">回到成片 →</a></p>
+<h2 id="说明">说明</h2>
+<p>本片为工作室技术实验与个人作品展示。车身主体基于 ET5T 实拍照片做线性光解耦，棚面与光传输由 Blender Cycles 离线预计算、Python 逐帧合成。配乐为负责人后配，版权归原作者，这里仅作学习展示。</p></article></div>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+
+</body>
+</html>

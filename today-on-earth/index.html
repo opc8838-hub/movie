@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>从一只螃蟹，倒着飞出地球 · B2W Studio</title>
+<meta name="description" content="Today on Earth 三维宣传片的三条技术路线、五版运镜和 60 小时双机渲染">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="从一只螃蟹，倒着飞出地球 · B2W Studio">
+<meta property="og:description" content="Today on Earth 三维宣传片的三条技术路线、五版运镜和 60 小时双机渲染">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/today-on-earth.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods" aria-current="page">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="doc-wrap"><nav class="toc" aria-label="做法目录"><ol><li><a href="#三条技术路线">三条技术路线</a></li><li><a href="#五版运镜先锁路径再换景">五版运镜，先锁路径再换景</a></li><li><a href="#真实感来自逐帧计算">真实感来自逐帧计算</a></li><li><a href="#60-小时算力与两台电脑接力">60 小时算力与两台电脑接力</a></li><li><a href="#最后一次返工一扇窗的四个角">最后一次返工：一扇窗的四个角</a></li><li><a href="#参考与来源">参考与来源</a></li></ol></nav><article class="doc"><h1 id="从一只螃蟹倒着飞出地球">从一只螃蟹，倒着飞出地球</h1>
+<p><a href="../work/today-on-earth.html">播放 42 秒成片 →</a></p>
+<p>给 Today on Earth（todayonearth.cn）做的 42 秒三维宣传片。网站每天早晚从全球摄像头里选画面，让人开一扇窗看看别处。这支片把这个过程倒过来拍：镜头贴着沙面，从一只沙蟹身边往后退，穿过红砂岩海蚀沟、掠过海鸥、超过客机，直到看见整颗地球。地球翻开的第一扇窗里，还是那只螃蟹。</p>
+<h2 id="三条技术路线">三条技术路线</h2>
+<p><img alt="晨光下的沙蟹，镜头离沙面只有几厘米" src="crab.jpg" /></p>
+<ol>
+<li><strong>AI 直接生成视频</strong>：试过图生视频和首尾帧约束。画面不错，但镜头往后退时螃蟹容易越变越大，水面有时会停住。</li>
+<li><strong>真实风景照拼接</strong>：地点一换，空间和光线就断，没有连续穿行感。</li>
+<li><strong>Blender 全三维</strong>：由 AI 编写 Python 脚本、做预演和查错，在 Blender 里搭出整条海岸。要控制一条长镜头，得有真实的三维空间。</li>
+</ol>
+<p>开头那片沙地做了 138,690 粒立体砂砾，相机离沙面约 2.24–4.41 厘米。螃蟹每条步足有五个活动节段，踩住沙地时锁住落脚点，避免打滑。</p>
+<h2 id="五版运镜先锁路径再换景">五版运镜，先锁路径再换景</h2>
+<p>粗模预演一路从 B、C、D、D2 改到第 5 版 D3。早期版本把相机规则写死成“每两秒必须有东西擦过镜头”，看完显得晃、像在震动；去掉强规则后又升得太快，16 秒就到了 40 米高，身边没有参照物，看不出左右穿梭。</p>
+<p>最终定稿让相机在低空多飞一会儿，从两块岩石中间退出来、穿过石拱，转弯带少量侧倾；升空之后稳住，一路退到太空。路线确认锁定后，再往镜头来路补上红砂岩海蚀沟、崖顶花草和分时起飞的四只海鸥。</p>
+<p><img alt="红砂岩海蚀沟，沿镜头来路搭建两面岩壁" src="canyon.jpg" /></p>
+<p><img alt="崖顶花海与海蚀柱" src="flowers.jpg" /></p>
+<h2 id="真实感来自逐帧计算">真实感来自逐帧计算</h2>
+<ul>
+<li><strong>光线与水面</strong>：逐像素追踪光线，水面折射率设为 1.333，泡沫由程序生成形状（未做流体模拟）。</li>
+<li><strong>快门与拖影</strong>：海岸段使用 90° 快门，24 帧每秒时相当于 1/96 秒曝光，避免快速转向时海鸥和背景一起糊成一团。</li>
+<li><strong>两段过渡与空间站</strong>：海岸到空中、空中到轨道共 47 张双层画面，分批渲染后合成。空间站沿三维轨道运动，34.50 秒开始被地球挡住，35.375 秒完全消失。</li>
+</ul>
+<p><img alt="客机飞越海岸，与镜头保持接近方向以便看清机身" src="plane.jpg" /></p>
+<p><img alt="地球与空间站，片尾从左侧逐步被球体遮挡" src="globe.jpg" /></p>
+<h2 id="60-小时算力与两台电脑接力">60 小时算力与两台电脑接力</h2>
+<p>海岸到太空这 22 秒（528 帧）中，部分帧需要渲染两层，共渲染 580 次。按 1920×1080、每像素 40 采样计算，仅从镜头射出的初始光线就约 481 亿条（不含反弹）。</p>
+<p><img alt="22 秒的 528 帧缩略图，每一行就是一秒" src="frames-528.jpg" /></p>
+<div class="tb"><table>
+<thead>
+<tr>
+<th>同一帧原层测试</th>
+<th style="text-align: right;">旧机 CPU（i3-12100F）</th>
+<th style="text-align: right;">新机 GPU 复用场景（RX 9070 XT）</th>
+<th style="text-align: right;">加速比</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0307</td>
+<td style="text-align: right;">464.891 秒</td>
+<td style="text-align: right;">78.734 秒</td>
+<td style="text-align: right;">5.90 倍</td>
+</tr>
+<tr>
+<td>0311</td>
+<td style="text-align: right;">558.969 秒</td>
+<td style="text-align: right;">83.062 秒</td>
+<td style="text-align: right;">6.73 倍</td>
+</tr>
+</tbody>
+</table></div>
+<p>新机首次构建场景时启用普通 HIP、关闭 HIP RT 并复用相邻帧场景数据，让单帧耗时从 465 秒降到 79 秒。最后 24 张轨道层纹理在显卡上分配失败，保留已完成的空中层，改由 CPU 在同等画质和采样下算完。两台机器累计渲染日志约 60 多小时（机器时间），产出约 9,400 张预演、试渲和成图。</p>
+<h2 id="最后一次返工一扇窗的四个角">最后一次返工：一扇窗的四个角</h2>
+<p>片尾翻窗展开 109 扇窗口（108 个不同地点加上开场那只螃蟹）时，圆角外意外露出了一块方形黑底。按原相机与太阳方向重建圆角下的地表后，单独重做了第 0785–0863 帧共 79 帧。</p>
+<p><img alt="左为修改前的黑色方边，右为修复后圆角外露出地表" src="corner-fix.jpg" /></p>
+<p><a href="../work/today-on-earth.html">回到成片 →</a></p>
+<h2 id="参考与来源">参考与来源</h2>
+<p>本片为 Today on Earth（自有公益项目）宣传片，运镜、节奏与原声参考 iPhone Duo 宣传片，音乐版权归原作者，这里仅作学习展示。全片 1920×1080、24 fps、共 1,010 帧。正式镜头使用 Blender、Cycles、Python（NumPy、OpenCV）与 FFmpeg 制作。地球、星空和空间站使用 NASA 的 Blue Marble、Deep Star Maps 2020 与 ISS 三维模型资料；晨光采用 Poly Haven 的 Qwantani Sunrise Pure Sky 与 Umhlanga Sunrise（Greg Zaal、Jarod Guest）。</p></article></div>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+
+</body>
+</html>

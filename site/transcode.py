@@ -18,6 +18,10 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('today-on-earth-featured', r'F:\TodayOnEarth宣传片\口喷设计_第1期\演示视频_B2W手写收尾_连贯精修配乐版_73.5秒.mp4'),
+ ('et5t-studio', r'F:\ET5T-transfer-20261222\成品配乐.mp4'),
+ ('today-on-earth-cinema', os.environ.get('TOE_CINEMA_SOURCE', 'Today-on-Earth-cinema-d-v3-rim.mp4')),
+ ('today-on-earth', r'F:\TodayOnEarth宣传片\成片\ToE整片_v1.mp4'),
  ('dongguan', os.environ.get('DONGGUAN_SOURCE', 'Dongguan-V19.mp4')),
  ('virtual-screening', os.environ.get('VIRTUAL_SCREENING_SOURCE', 'B2W-放映厅-真人观众版-1080p60.mp4')),
  ('cinema-albums', os.environ.get('CINEMA_ALBUMS_SOURCE', 'B2W影院专辑_配乐成片.mp4')),

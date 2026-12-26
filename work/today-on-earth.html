@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Today on Earth 宣传片 · B2W Studio</title>
+<meta name="description" content="从沙滩上的一只沙蟹身边一路倒着飞出地球：穿过红砂岩海蚀沟、掠过海鸥、超过客机，直到地球翻开 109 扇窗，第一扇里还是那只螃蟹。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="Today on Earth 宣传片 · B2W Studio">
+<meta property="og:description" content="从沙滩上的一只沙蟹身边一路倒着飞出地球：穿过红砂岩海蚀沟、掠过海鸥、超过客机，直到地球翻开 109 扇窗，第一扇里还是那只螃蟹。">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/today-on-earth.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="marquee-top"><span class="lb on" data-num="04" aria-hidden="true"></span></div>
+<section class="screen"><video controls playsinline preload="metadata" poster="../media/today-on-earth.jpg" src="../media/today-on-earth.mp4" width="1920" height="1080" style="--ar:1920/1080;--arn:1.7778"></video></section>
+<section class="info">
+  <div><h1>Today on Earth 宣传片</h1><p class="en">Today on Earth · Crab to Orbit</p><dl class="facts"><dt>类型</dt><dd>AI 短片</dd><dt>性质</dt><dd>自有品牌</dd><dt>时间</dt><dd>2026-12-17</dd><dt>版本</dt><dd>v1</dd><dt>规格</dt><dd>0:42 · 1920×1080</dd></dl></div>
+  <div class="body">
+    <p class="summary">从沙滩上的一只沙蟹身边一路倒着飞出地球：穿过红砂岩海蚀沟、掠过海鸥、超过客机，直到地球翻开 109 扇窗，第一扇里还是那只螃蟹。</p>
+    <section><h2>怎么做的</h2><ul><li>试过 AI 图生视频（镜头后拉时螃蟹变大）和真实照片拼接（空间断裂）后，改用 Blender 全三维搭建整条海岸；开场沙地做了 138,690 粒立体砂砾，步足踩沙锁死不打滑。</li><li>粗模预演迭代五版才锁死路径：低空多飞一会儿、左右穿行带侧倾，升空后稳住直退太空；再往镜头来路补红砂岩海蚀沟、崖顶花海和四只海鸥。</li><li>海岸到太空 22 秒共 580 次渲染（含双层过渡），旧机 CPU 与新机 RX 9070 XT 接力完成；片尾修复翻窗圆角外黑边，重做 79 帧。</li></ul></section>
+    <section><h2>学到了什么</h2><p>先把运动轨迹在粗模阶段锁死，再去堆真实岩石和海水。把相邻帧场景数据复用后，测试帧 0307 从 465 秒降到 79 秒（5.9 倍）。</p></section>
+    <section class="note"><h2>注明</h2><p>自有公益项目 Today on Earth 宣传片，运镜、节奏与原声参考 iPhone Duo 宣传片，音乐版权归原作者，这里仅作学习展示。使用 Blender、Cycles、Python 与 FFmpeg 制作；地球、星空与空间站采用 NASA 公开资料，晨光天空采用 Poly Haven（Greg Zaal、Jarod Guest）。</p></section>
+    <p class="more"><a href="../today-on-earth/">创作手记与逐帧数据 →</a><a href="../work/today-on-earth-cinema.html">在影 D 弧幕厅观看 →</a><a href="https://todayonearth.cn" target="_blank" rel="noopener">打开 Today on Earth ↗</a></p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="上一个和下一个作品"><a href="today-on-earth-cinema.html"><small>← 上一个</small>影 D · Today on Earth 弧幕版</a><a href="dongguan.html"><small>下一个 →</small>东莞城市宣传片</a></nav>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+<script src="../assets/theater.js"></script>
+</body>
+</html>
