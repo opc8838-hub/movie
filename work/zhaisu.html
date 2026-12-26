@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>宅速翻新 · 老房子，翻个新 · B2W Studio</title>
+<meta name="description" content="一间旧屋从墙皮剥落到开灯入住。电脑上看房间怎么变，手机上看每一步要办什么。两块屏幕共用一张黑色镜面桌。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="宅速翻新 · 老房子，翻个新 · B2W Studio">
+<meta property="og:description" content="一间旧屋从墙皮剥落到开灯入住。电脑上看房间怎么变，手机上看每一步要办什么。两块屏幕共用一张黑色镜面桌。">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/zhaisu.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="marquee-top"><span class="lb on" data-num="01" aria-hidden="true"></span></div>
+<section class="screen"><video controls playsinline preload="metadata" poster="../media/zhaisu.jpg" src="../media/zhaisu.mp4" width="1080" height="1746" style="--ar:1080/1746;--arn:0.6186"></video></section>
+<section class="info">
+  <div><h1>宅速翻新 · 老房子，翻个新</h1><p class="en">Zhaisu · A Room Renewed</p><dl class="facts"><dt>类型</dt><dd>代码动效</dd><dt>性质</dt><dd>客户项目</dd><dt>时间</dt><dd>2026-12-26</dd><dt>版本</dt><dd>G 版定稿</dd><dt>规格</dt><dd>0:27 · 1080×1746</dd></dl></div>
+  <div class="body">
+    <p class="summary">一间旧屋从墙皮剥落到开灯入住。电脑上看房间怎么变，手机上看每一步要办什么。两块屏幕共用一张黑色镜面桌。</p>
+    <section><h2>怎么做的</h2><ul><li>把报价、排期、验收放进同一条时间线。电脑演示翻新过程，手机同步展示小程序里的对应操作。</li><li>在 Blender 里试了七种摆法。最终选用 G 版，让手机正对镜头，向上挪出倒影的位置。</li><li>用 Cycles 预先算好屏幕在桌面和机身上的反光，随后逐帧更新两块屏幕和倒影。</li></ul></section>
+    <section><h2>学到了什么</h2><p>手机靠下放，电脑屏幕看全了，手机的倒影却几乎被裁掉。把手机抬高一点，挡住电脑左下角的空白，标题、房间和倒影就能一起留在画面里。</p></section>
+    <section class="note"><h2>注明</h2><p>东莞宅速翻新一期项目展示。手机画面依据小程序界面制作，电脑画面为宣传网页动效。三维场景与双屏合成由 Back 2 Work 制作，保留定版视频原声。</p></section>
+    <p class="more"><a href="../zhaisu/">看制作方法与 G 版构图 →</a></p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="上一个和下一个作品"><a href="pixel-fish.html"><small>← 上一个</small>像素鱼群</a><a href="today-on-earth-featured.html"><small>下一个 →</small>Today on Earth 精选页：Earth Stills</a></nav>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+<script src="../assets/theater.js"></script>
+</body>
+</html>

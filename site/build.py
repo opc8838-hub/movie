@@ -364,6 +364,7 @@ method_page('dongguan', '东莞城市宣传片的半弧构图、逐帧动作和 
 method_page('today-on-earth', 'Today on Earth 三维宣传片的三条技术路线、五版运镜和 60 小时双机渲染')
 method_page('cinema-d-rim', '影 D 弧形巨幕厅放映 Today on Earth 的幕布边缘回光做法与片尾对照')
 method_page('et5t', 'ET5T 棚拍灯光秀：实拍线性光解耦与 48 光区光传输矩阵')
+method_page('zhaisu', '宅速翻新双屏展示的 G 版构图、网页和小程序动效、镜面反射与逐帧合成')
 screening_room_page()
 write('.nojekyll', '')
 print('built', len(WORKS), 'works')
