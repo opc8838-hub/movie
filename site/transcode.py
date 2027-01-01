@@ -7,7 +7,7 @@ from works import WORKS
 sys.stdout.reconfigure(encoding='utf-8')
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), 'media')
-FF = r'E:\claude工作区\back-to-work-video\tools\ffmpeg.exe'
+FF = os.environ.get('FFMPEG') or r'E:\claude工作区\back-to-work-video\tools\ffmpeg.exe'
 FP = os.environ.get('FFPROBE') or shutil.which('ffprobe')
 if not FP:
     candidates = [Path(FF).with_name('ffprobe.exe')]
@@ -18,6 +18,7 @@ if not FP:
 W = r'E:\claude工作区'
 # slug: (源文件)
 J = [
+ ('b2w-sound-in-motion', os.environ.get('B2W_SOUND_SOURCE', 'B2W-Arc-30s-4K.mp4')),
  ('today-on-earth-featured', r'F:\TodayOnEarth宣传片\口喷设计_第1期\演示视频_B2W手写收尾_连贯精修配乐版_73.5秒.mp4'),
  ('et5t-studio', r'F:\ET5T-transfer-20261222\成品配乐.mp4'),
  ('today-on-earth-cinema', os.environ.get('TOE_CINEMA_SOURCE', 'Today-on-Earth-cinema-d-v3-rim.mp4')),
@@ -112,7 +113,7 @@ for slug, src in J:
     for attempt in range(6):
         print('encode', slug, vf, 'CRF', crf, 'maxrate', maxrate, flush=True)
         cmd = [FF, '-y', '-v', 'error', '-threads', '3', '-i', src, '-map', '0:v:0', '-map', '0:a:0?', '-vf', vf]
-        audio = ['-c:a', 'copy'] if slug == 'dongguan' else ['-c:a', 'aac', '-b:a', ('192k' if slug == 'cinema-albums' else '128k')]
+        audio = ['-c:a', 'copy'] if slug in ('dongguan', 'b2w-sound-in-motion') else ['-c:a', 'aac', '-b:a', ('192k' if slug == 'cinema-albums' else '128k')]
         cmd += ['-c:v', 'libx264', '-preset', 'faster', '-crf', crf, '-maxrate', f'{maxrate}k', '-bufsize', f'{maxrate * 2}k',
             '-pix_fmt', 'yuv420p', '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv',
             '-threads', '3', '-filter_threads', '1', *audio, '-movflags', '+faststart', tmp]

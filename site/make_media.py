@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from works import WORKS
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 M = os.path.join(ROOT, 'media')
-FF = r'E:\claude工作区\back-to-work-video\tools\ffmpeg.exe'
+FF = os.environ.get('FFMPEG') or r'E:\claude工作区\back-to-work-video\tools\ffmpeg.exe'
 force = '--force' in sys.argv
 
 
@@ -27,6 +27,9 @@ def preview(slug, src, t, w, h, dur):
         return
     start = max(0, min(t, (dur or 99) - 3.5))
     sc = 'scale=640:-2:flags=lanczos,fps=30' if w >= h else 'scale=400:-2:flags=lanczos,fps=30'
+    if slug == 'b2w-sound-in-motion':
+        # 只用黑底的 1.75 秒，半速播放，避免悬停时出现全屏闪切。
+        sc = 'trim=duration=1.75,setpts=2*(PTS-STARTPTS),' + sc
     run('-ss', str(start), '-t', '3.5', '-i', os.path.join(M, src + '.mp4'), '-an', '-vf', sc,
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-threads', '3', out)
 

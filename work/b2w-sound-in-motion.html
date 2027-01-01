@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>B2W 音乐可视化 · B2W Studio</title>
+<meta name="description" content="底鼓落下，宽光带扫过 B2W。拍手声一响，细电光就沿着金属字的折边跑一圈。">
+<meta name="theme-color" content="#000000">
+<meta property="og:title" content="B2W 音乐可视化 · B2W Studio">
+<meta property="og:description" content="底鼓落下，宽光带扫过 B2W。拍手声一响，细电光就沿着金属字的折边跑一圈。">
+<meta property="og:image" content="https://opc8838-hub.github.io/movie/media/b2w-sound-in-motion.jpg">
+<link rel="icon" href="../assets/favicon.png">
+<link rel="stylesheet" href="../assets/style.css?v=20261205-albums">
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+<header class="bar">
+  <a class="home" href="../index.html" aria-label="B2W Studio 首页"><img src="../assets/mark-white.png" alt="" width="28" height="26"><span>STUDIO</span></a>
+  <nav aria-label="主导航"><a href="../index.html#works" aria-current="page">作品</a><a href="../handbook/index.html">手册</a><a href="../index.html#methods">方法</a><a href="../albums/">专辑展示</a></nav>
+</header>
+<main id="main">
+<div class="marquee-top"><span class="lb on" data-num="06" aria-hidden="true"></span></div>
+<section class="screen"><p style="color:var(--mute-on-black);font-size:14px">本片含快速黑白闪烁，请谨慎播放。</p><video controls playsinline preload="metadata" poster="../media/b2w-sound-in-motion.jpg" src="../media/b2w-sound-in-motion.mp4" width="1920" height="1080" style="--ar:1920/1080;--arn:1.7778"></video></section>
+<section class="info">
+  <div><h1>B2W 音乐可视化</h1><p class="en">Sound in Motion</p><dl class="facts"><dt>类型</dt><dd>代码动效</dd><dt>性质</dt><dd>自有品牌</dd><dt>时间</dt><dd>2026-12-16</dd><dt>版本</dt><dd>闪电版</dd><dt>规格</dt><dd>0:30 · 1920×1080</dd></dl></div>
+  <div class="body">
+    <p class="summary">底鼓落下，宽光带扫过 B2W。拍手声一响，细电光就沿着金属字的折边跑一圈。</p>
+    <section><h2>怎么做的</h2><ul><li>把鼓、拍手、高频打击、低音和琴声分成五轨，分别控制光带的粗细、速度和位置。</li><li>用 WebGL 逐笔写出 B、2、W。每个笔画写到哪里，电光就走到哪里。</li></ul></section>
+    <section><h2>学到了什么</h2><p>把进度条拖到第 17 秒，听几声高音。琴声一响，反光就在 B2 和 W 之间移动，底鼓仍然控制着整条光带。</p></section>
+    <section class="note"><h2>注明</h2><p>B2W 工作室字标动效练习，画面由代码渲染。金属字效果基于 CellMotion，源自 Kiel Mutschelknaus 的 Space Type Generator。配乐采样改编自《青春有你 3》主题曲《We Rock》前奏，版权归原作者，这里仅作学习展示。</p></section>
+    <p class="more"><a href="https://github.com/opc8838-hub/music" target="_blank" rel="noopener">五轨拆解与动画工程 ↗</a></p>
+  </div>
+</section>
+
+<nav class="pager" aria-label="上一个和下一个作品"><a href="today-on-earth.html"><small>← 上一个</small>Today on Earth 宣传片</a><a href="dongguan.html"><small>下一个 →</small>东莞城市宣传片</a></nav>
+</main>
+<div class="foot-logo" id="footLogo"><video muted playsinline preload="auto" src="../assets/logo-write-light.mp4" aria-hidden="true"></video><img src="../assets/logo-black.png" alt="Back 2 Work Studio" width="1244" height="280"></div>
+<footer class="colophon">
+  <p>部分作品是学习和练习，参考了别人的结构和节奏，个别还用了原片音乐。每支片都在作品页写明，相关权利归原作者。如需修改或移除，请<a href="https://github.com/opc8838-hub/movie/issues">在 GitHub 联系我们</a>。</p>
+  <p class="r">B2W Studio · 2026<br>设计 · 视频 · 动效</p>
+</footer>
+<script>
+(function(){var w=document.getElementById('footLogo');if(!w)return;var v=w.querySelector('video');
+if(matchMedia('(prefers-reduced-motion: reduce)').matches||!('IntersectionObserver' in window)){w.classList.add('static');return;}
+new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){o.disconnect();var p=v.play();if(p)p.catch(function(){w.classList.add('static');});}});},{threshold:.5}).observe(v);})();
+</script>
+<script src="../assets/theater.js"></script>
+</body>
+</html>
