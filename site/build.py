@@ -120,7 +120,8 @@ def rows(items, pre=''):
 CHAPTERS = [('README', 'index', '手册首页'), ('01-workflow', '01-workflow', '01 工作流'), ('02-principles', '02-principles', '02 审美原则'),
             ('03-shot-decisions', '03-shot-decisions', '03 镜头怎么选'), ('04-templates', '04-templates', '04 模板'),
             ('05-tech', '05-tech', '05 技术规范'), ('06-delivery', '06-delivery', '06 交片与复盘'),
-            ('07-ip-remake', '07-ip-remake', '07 用自己的 IP 复刻一支参考片')]
+            ('07-ip-remake', '07-ip-remake', '07 用自己的 IP 复刻一支参考片'),
+            ('08-music', '08-music', '08 音乐制作与混音')]
 
 
 def home():
@@ -131,7 +132,8 @@ def home():
     chap = [(t, {'手册首页': '一分钟读完'}.get(t, ''), f'handbook/{h}.html') for _, h, t in CHAPTERS]
     subs = {'01 工作流': '从开工到归档，人只在三处拍板', '02 审美原则': '什么算好，交片前问自己什么', '03 镜头怎么选': '实拍、代码还是 AI',
             '04 模板': '开工单、审核、修改单，直接复制', '05 技术规范': '颜色、量参考片、踩点、去 AI 味', '06 交片与复盘': '自查清单和复盘模板',
-            '07 用自己的 IP 复刻一支参考片': '人物参考包、关键帧、代码组装和逐镜报价'}
+            '07 用自己的 IP 复刻一支参考片': '人物参考包、关键帧、代码组装和逐镜报价',
+            '08 音乐制作与混音': '从弦音、打击乐到爆音排查和交片试听'}
     chap = [(t, subs.get(t, s), u) for t, s, u in chap]
     now = ''.join(
         f'<li><a href="work/{w["slug"]}.html"><b>{i + 1:02d}</b><span>{E(w["title"])}</span><i>{fmt_dur(w["dur"]) or E(w["ver"])}</i></a></li>'
@@ -366,6 +368,7 @@ method_page('dongguan', '东莞城市宣传片的半弧构图、逐帧动作和 
 method_page('today-on-earth', 'Today on Earth 三维宣传片的三条技术路线、五版运镜和 60 小时双机渲染')
 method_page('cinema-d-rim', '影 D 弧形巨幕厅放映 Today on Earth 的幕布边缘回光做法与片尾对照')
 method_page('et5t', 'ET5T 棚拍灯光秀：实拍线性光解耦与 48 光区光传输矩阵')
+method_page('night-walk', '《夜行》分段试听、五路声音分析、竹影与 CD 旋转的逐帧渲染方法')
 method_page('zhaisu', '宅速翻新双屏展示的 G 版构图、网页和小程序动效、镜面反射与逐帧合成')
 screening_room_page()
 write('.nojekyll', '')

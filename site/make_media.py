@@ -27,10 +27,15 @@ def preview(slug, src, t, w, h, dur):
         return
     start = max(0, min(t, (dur or 99) - 3.5))
     sc = 'scale=640:-2:flags=lanczos,fps=30' if w >= h else 'scale=400:-2:flags=lanczos,fps=30'
+    # 预览正好转一圈，循环处不会突然倒转。
+    length = '3.5'
+    if slug == 'night-walk':
+        length = '10'
+        sc = 'scale=640:-2:flags=lanczos,fps=60'
     if slug == 'b2w-sound-in-motion':
         # 只用黑底的 1.75 秒，半速播放，避免悬停时出现全屏闪切。
         sc = 'trim=duration=1.75,setpts=2*(PTS-STARTPTS),' + sc
-    run('-ss', str(start), '-t', '3.5', '-i', os.path.join(M, src + '.mp4'), '-an', '-vf', sc,
+    run('-ss', str(start), '-t', length, '-i', os.path.join(M, src + '.mp4'), '-an', '-vf', sc,
         '-c:v', 'libx264', '-preset', 'medium', '-crf', '30', '-pix_fmt', 'yuv420p', '-movflags', '+faststart', '-threads', '3', out)
 
 
