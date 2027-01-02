@@ -2,6 +2,7 @@
 
 两分钟，36 小节。试着盯住光盘外圈的一道白光，再听第 9 小节的第一下底鼓。印着竹林的碟面一直在转，白光停在原处。听到鼓声变密时，留意两块白瓷面板上的竹影。乐曲收尾，橙色方键会弹回原位。
 
+<p>以下分段示范使用 ED-1。<a href="../work/night-walk.html?ed=2">打开 ED-2，切换两版对照听 →</a></p>
 <div class="nw-listen">
 <video id="nw-film" controls playsinline preload="metadata" width="1920" height="1080" style="display:block;width:100%;height:auto" poster="../media/night-walk.jpg" src="../media/night-walk.mp4" aria-label="夜行 ED-1 禅堂静坐完整版"></video>
 <div class="nw-times" role="group" aria-label="跳转到试听位置">
