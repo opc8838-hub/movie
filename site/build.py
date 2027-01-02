@@ -17,6 +17,8 @@ E = html.escape
 
 
 def write(path, text):
+    if path in ('index.html', 'work/night-walk.html', 'night-walk/index.html'):
+        text = re.sub(r'(media/night-walk(?:\.prev)?\.(?:jpg|mp4))(?=")', r'\1?v=ceramic', text)
     p = os.path.join(ROOT, path)
     os.makedirs(os.path.dirname(p), exist_ok=True)
     with open(p, 'w', encoding='utf-8', newline='\n') as f:

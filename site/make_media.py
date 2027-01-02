@@ -30,7 +30,7 @@ def preview(slug, src, t, w, h, dur):
     # 预览正好转一圈，循环处不会突然倒转。
     length = '3.5'
     if slug == 'night-walk':
-        length = '10'
+        length = '9.9'
         sc = 'scale=640:-2:flags=lanczos,fps=60'
     if slug == 'b2w-sound-in-motion':
         # 只用黑底的 1.75 秒，半速播放，避免悬停时出现全屏闪切。
