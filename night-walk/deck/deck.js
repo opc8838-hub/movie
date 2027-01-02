@@ -335,6 +335,8 @@ function fit(){
 function move(t){player.currentTime=Math.max(0,Math.min(t,120));sync();draw()}
 function start(){
  const audio=player
+ // Warm the other track only after a playback gesture, unless data saving is enabled.
+ if(!navigator.connection?.saveData)tracks[1-selected].preload='auto'
  get('notice').textContent=''
  audio.play().catch(error=>{
   if(audio===player&&error.name!=='AbortError'){
